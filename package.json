@@ -44,7 +44,6 @@
     "gulp-size": "^5.0.0",
     "normalize.css": "^8.0.1",
     "postcss": "^8.5.35",
-    "reset-css": "^5.0.2",
     "sass": "^2.3.0"
   },
   "overrides": {
