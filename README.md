@@ -5,7 +5,7 @@ A lightweight design system composed with CSS custom props, built with Sass modu
 Formerly Variable Design System.
 
 Demo:
-[https://simanov.dev/vds](https://simanov.dev/vds "Variable Design System")
+[https://simanov.dev/baseline/](https://simanov.dev/baseline/ "Baseline")
 
 ## Use
 
@@ -19,14 +19,14 @@ Link the compiled stylesheet:
 
 ## Develop
 
-Needs Node 22.11 or later.
+Needs Node 22.22.3 or later.
 
 ```
 npm install
 npm start
 ```
 
-`npm start` builds `assets/dist/baseline.dev.css` and the demo page's own styles (`product/dist/style.min.css`), then starts Browsersync and rebuilds on every change to `assets/src` or `product/src`. Browsersync serves the parent folder, so the demo page (`index.html`) is at `http://localhost:3000/<folder name>/`, for example `http://localhost:3000/baseline/`.
+`npm start` builds `assets/dist/baseline.dev.css` and the demo page's own styles (`product/dist/style.min.css`), then starts Browsersync and rebuilds on every change to `assets/src` or `product/src`. The demo page (`index.html`) is at `http://localhost:3000/`.
 
 ```
 npm run build

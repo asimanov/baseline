@@ -40,7 +40,7 @@ const paths = {
 // Compiles each entry file (partials are skipped) with the Sass compiler
 // directly. Compiling by path lets `quietDeps` tell Baseline's own partials
 // from the packages in node_modules: deprecation warnings from those
-// packages (rfs) are muted, warnings from Baseline's own code still show.
+// packages are muted, warnings from Baseline's own code still show.
 function compileSass() {
     return new Transform({
         objectMode: true,
@@ -129,7 +129,7 @@ function productBuild() {
 function watch() {
     browserSync.init({
         server: {
-            baseDir: "../"
+            baseDir: "./"
         }
     });
     gulp.watch(paths.styles.src, dev);
