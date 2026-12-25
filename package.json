@@ -1,0 +1,51 @@
+{
+  "name": "Baseline",
+  "version": "0.0.1",
+  "description": "A lightweight design system composed with CSS custom props, built with sass modules.",
+  "main": "assets/dist/baseline.min.css",
+  "scripts": {
+    "start": "gulp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimanov/baseline"
+  },
+  "keywords": [
+    "scss",
+    "library",
+    "framework",
+    "responsive",
+    "sass",
+    "design system",
+    "lightweight",
+    "frontend"
+  ],
+  "author": {
+    "name": "Anton Simanov",
+    "url": "https://antonsimanov.com"
+  },
+  "private": false,
+  "license": "MIT",
+  "devDependencies": {
+    "accoutrement": "^4.0.4",
+    "autoprefixer": "^10.4.15",
+    "browser-sync": "^2.29.3",
+    "cssnano": "^6.0.1",
+    "gulp": "^4.0.2",
+    "gulp-dart-sass": "^1.1.0",
+    "gulp-notify": "^4.0.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-postcss": "^9.0.1",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-size": "^4.0.1",
+    "gulp-sourcemaps": "^3.0.0",
+    "normalize.css": "^8.0.1",
+    "reset-css": "^5.0.2",
+    "rfs": "^10.0.0",
+    "sass": "^1.66.1"
+  },
+  "dependencies": {
+    "browserlist": "^1.0.1"
+  }
+}

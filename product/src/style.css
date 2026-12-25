@@ -1,0 +1,297 @@
+body::-webkit-scrollbar {
+    width: 11px;
+}
+body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--set-color-secondary) var(--set-color-base-tint);
+}
+body::-webkit-scrollbar-track {
+    background: var(--set-color-base-tint)
+}
+body::-webkit-scrollbar-thumb {
+    background-color: var(--set-color-secondary) ;
+    border-radius: 6px;
+    border: 3px solid var(--set-color-base-tint)
+}
+
+/* formaly in the main asset, preserved for the demo and removed from production on the main */
+main {
+    overflow-x: hidden;
+}
+/* --- */
+
+.bsln-kitchen-sink {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+}
+
+/* Nav */
+
+.bsln-kitchen-sink-nav {
+    width: 70%;
+    transform: translate(100%);
+    /* background: var(--set-color-black); */
+    /* color: var(--set-color-white); */
+    position: fixed;
+    /* overflow-y: auto; */
+    right: 0;
+    /* top: 0;
+    bottom: 0; */
+    /* height: calc(100vh - 60px); */
+    height: 100vh;
+    /* padding: 60rem 0 0 0; */
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; */
+    /* box-shadow: inset 0 0 5px rgba(0,0,0,0.05), inset 0 0 20px rgba(0,0,0,0.1); */
+    border-left: 2px solid var(--set-color-base-950);
+    z-index: 100;
+    transition: all 0.3s ease-in-out 0s;
+}
+
+.bsln-kitchen-sink-nav__mode {
+    /* background: red; */
+    padding: 0.5em;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    font-family: var(--set-font-mono);
+    font-size: var(--set-font-size-sm);
+}
+
+/* .bsln-kitchen-sink-content:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    display: block;
+    background: linear-gradient(rgba(0,94,162,.8),rgba(228,29,61,.8));
+    opacity: 1;
+    z-index: 1;
+    transition: all .4s ease-in-out 0s;
+} */
+
+.bsln-kitchen-sink-nav--active {
+    transform: translate(0);
+}
+
+.bsln-kitchen-sink-nav__product-logo {
+    background: var(--set-color-dark-purple);
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    /* justify-content: center; */
+    /* align-items: center; */
+    padding: 10rem 0;
+    padding-left: 20rem;
+    position: relative;
+}
+
+.bsln-kitchen-sink-nav__product-logo .title {
+    color: var(--set-color-white);
+    font-family: var(--set-font-mono);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.bsln-kitchen-sink-nav__product-logo .menu {
+    color: var(--set-color-white);
+    background: var(--set-color-base);
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50rem;
+    top: 0;
+    bottom: 0;
+    left: -50rem;
+    border: none;
+}
+
+.bsln-kitchen-sink-nav__product-logo .menu i {
+    font-size: 1.5em;
+}
+    
+.bsln-kitchen-sink-nav__logo {
+    /* background: var(--set-color-black); */
+    align-self: flex-end;
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    /* justify-content: center; */
+    /* align-items: center; */
+    padding: 20rem 0;
+    padding-left: 20rem;
+}
+
+.bsln-kitchen-sink-nav__logo img {
+    display: block;
+    width: 40rem;
+    height: auto;
+    /* margin: 0 auto; */
+}
+
+.bsln-kitchen-sink-nav__logo a {
+    border: none;
+    line-height: 0;
+    display: inline-block;
+    /* width: 100%; */
+}
+
+.bsln-kitchen-sink-nav__logo a:after {
+    display: none;
+}
+
+.bsln-kitchen-sink-nav__logo span {
+    display: block;
+    /* color: var(--set-color-white); */
+    font-family: var(--set-font-mono);
+    font-size: var(--set-font-size-xs);
+    /* line-height: 0; */
+    /* padding-right: 10rem; */
+}
+
+.bsln-kitchen-sink-nav__container {
+    padding-left: 20rem;
+}
+
+.bsln-kitchen-sink-nav__container ul {
+    font-family: var(--set-font-mono);
+    font-size: var(--set-font-size-xs);
+}
+
+/* Content */
+
+.bsln-kitchen-sink-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-right: 0;
+    transform: translate(0);
+    transition: all 0.3s ease-in-out 0s;
+    position: relative;
+    z-index: 1;
+}
+
+.bsln-kitchen-sink-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    /* background: linear-gradient(rgba(228,29,61,.8), rgba(0,94,162,.8)); */
+    background: light-dark(var(--set-color-base-100), var(--set-color-base-950));
+    opacity: 1;
+    transition: all .3s ease-in-out 0s;
+    display: block;
+    z-index: -1;
+    opacity: 0;
+}
+
+.bsln-kitchen-sink-content--active {
+    transform: translate(-50%);
+}
+
+.bsln-kitchen-sink-content--active::before {
+    opacity: 0.9;
+    z-index: 2;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.bsln-color-card {
+  font-family: var(--set-font-sans);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  
+  .bsln-color-card__info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-top: none;
+    
+    ul {
+      font-family: var(--set-font-mono);
+      list-style-type: none;
+      margin: 0;
+      padding: 0.5rem;
+      padding-top: 0;
+      
+      li {
+        display: inline-block;
+        width: 100%;
+        /* color: rgba(0,0,0,0.5); */
+        padding-bottom: 0.5em;
+        font-size: 0.8em;
+        
+        span {
+          /* color: black; */
+        }
+      }
+    }
+  }
+  
+  .bsln-color-card__title {
+    display: flex;
+    padding: 0.5rem;
+    align-items: center;
+  }
+  
+  .bsln-color-card__chip {
+    background: rgba(0,0,0,0.2);
+    height: 20px;
+    width: 20px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-right: 16rem;
+    vertical-align: middle;
+  }
+  
+  .bsln-color-card__name {
+    font-weight: 700;
+    font-size: 0.8em;
+  }
+}
+
+@media (min-width: 320px) {
+    .bsln-kitchen-sink-content--active {
+        transform: translate(-70%);
+    }
+}
+
+@media (min-width: 480px) {
+    .bsln-kitchen-sink-nav {
+        width: 50%;
+    }
+
+    .bsln-kitchen-sink-content--active {
+        transform: translate(-50%);
+    }
+}
+
+@media (min-width: 768px) {
+    .bsln-kitchen-sink-nav {
+        width: 20%;
+        transform: translate(0);
+    }
+
+    .bsln-kitchen-sink-nav__product-logo .menu {
+        display: none;
+    }
+
+    .bsln-kitchen-sink-content {
+        width: 80%;
+        margin-right: 20%;
+    }
+}
