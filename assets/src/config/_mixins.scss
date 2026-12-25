@@ -1,5 +1,7 @@
 /////////////// [MIXINS] ///////////////
 
+@use 'sass:list';
+
 // Prefixes
 //
 $prefixes: -webkit-, -moz-, -o-, "";
@@ -60,7 +62,7 @@ $prefixes: -webkit-, -moz-, -o-, "";
 // '@include borderRadius(4px);
 // 
 @mixin borderRadius($size...) {
-  @if length($size) == 1 {
+  @if list.length($size) == 1 {
     @each $prefix in $prefixes {
       #{$prefix}border-radius: $size;
     }

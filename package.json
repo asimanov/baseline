@@ -3,8 +3,13 @@
   "version": "0.0.1",
   "description": "A lightweight design system composed with CSS custom props, built with sass modules.",
   "main": "assets/dist/baseline.min.css",
+  "type": "module",
   "scripts": {
-    "start": "gulp"
+    "start": "gulp",
+    "build": "gulp build"
+  },
+  "engines": {
+    "node": ">=22.11.0"
   },
   "repository": {
     "type": "git",
@@ -27,25 +32,25 @@
   "private": false,
   "license": "MIT",
   "devDependencies": {
-    "accoutrement": "^4.0.4",
-    "autoprefixer": "^10.4.15",
-    "browser-sync": "^2.29.3",
-    "cssnano": "^6.0.1",
-    "gulp": "^4.0.2",
-    "gulp-dart-sass": "^1.1.0",
-    "gulp-notify": "^4.0.0",
+    "accoutrement": "^4.0.7",
+    "autoprefixer": "^10.7.1",
+    "browser-sync": "^3.0.4",
+    "cssnano": "^8.0.10",
+    "gulp": "^5.0.1",
+    "gulp-notify": "^5.0.0",
     "gulp-plumber": "^1.2.1",
-    "gulp-postcss": "^9.0.1",
-    "gulp-rename": "^2.0.0",
-    "gulp-sass": "^5.1.0",
-    "gulp-size": "^4.0.1",
-    "gulp-sourcemaps": "^3.0.0",
+    "gulp-postcss": "^10.0.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-size": "^5.0.0",
     "normalize.css": "^8.0.1",
+    "postcss": "^8.5.35",
     "reset-css": "^5.0.2",
     "rfs": "^10.0.0",
-    "sass": "^1.66.1"
+    "sass": "^2.3.0"
   },
-  "dependencies": {
-    "browserlist": "^1.0.1"
+  "overrides": {
+    "node-notifier": {
+      "uuid": "^11.1.1"
+    }
   }
 }

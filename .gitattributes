@@ -1,0 +1,4 @@
+# Keep LF line endings on every platform, so builds and diffs are stable.
+* text=auto eol=lf
+*.jpg binary
+*.png binary

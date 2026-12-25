@@ -1,16 +1,19 @@
-'use strict';
+import path from "node:path";
+import { Transform } from "node:stream";
+import { fileURLToPath } from "node:url";
 
-const gulp = require("gulp");
-const sass = require("gulp-dart-sass");
-const postcss = require("gulp-postcss");
-const autoprefixer = require("autoprefixer");
-const cssnano = require("cssnano");
-const sourcemaps = require("gulp-sourcemaps");
-const rename = require("gulp-rename");
-const plumber = require("gulp-plumber");
-const notify = require("gulp-notify");
-const size = require("gulp-size");
-const browserSync = require("browser-sync").create();
+import gulp from "gulp";
+import * as sass from "sass";
+import postcss from "gulp-postcss";
+import autoprefixer from "autoprefixer";
+import cssnano from "cssnano";
+import rename from "gulp-rename";
+import plumber from "gulp-plumber";
+import notify from "gulp-notify";
+import size from "gulp-size";
+import browserSyncModule from "browser-sync";
+
+const browserSync = browserSyncModule.create();
 
 // Error handling
 const onError = function (err) {
@@ -32,20 +35,61 @@ const paths = {
     }
 };
 
+// Sass
+//
+// Compiles each entry file (partials are skipped) with the Sass compiler
+// directly. Compiling by path lets `quietDeps` tell Baseline's own partials
+// from the packages in node_modules: deprecation warnings from those
+// packages (rfs) are muted, warnings from Baseline's own code still show.
+function compileSass() {
+    return new Transform({
+        objectMode: true,
+        transform(file, _encoding, callback) {
+            if (file.isNull() || path.basename(file.path).startsWith('_')) {
+                callback();
+                return;
+            }
+
+            try {
+                const result = sass.compile(file.path, {
+                    loadPaths: [file.base],
+                    quietDeps: true,
+                    sourceMap: Boolean(file.sourceMap),
+                    sourceMapIncludeSources: true
+                });
+
+                file.contents = Buffer.from(result.css);
+                file.extname = '.css';
+
+                if (result.sourceMap) {
+                    const map = result.sourceMap;
+                    map.file = file.relative;
+                    map.sources = map.sources.map((source) =>
+                        path.relative(file.base, fileURLToPath(source)).replace(/\\/g, '/')
+                    );
+                    file.sourceMap = map;
+                }
+
+                callback(null, file);
+            } catch (error) {
+                callback(error);
+            }
+        }
+    });
+}
+
 // Dev
 function dev() {
     return gulp
-        .src(paths.styles.src)
+        .src(paths.styles.src, {sourcemaps: true})
         .pipe(plumber({errorHandler: onError}))
-        .pipe(sourcemaps.init())
-        .pipe(sass())
+        .pipe(compileSass())
         .pipe(postcss([autoprefixer(), cssnano()]))
-        .pipe(sourcemaps.write())
         .pipe(rename({
             basename: 'baseline',
             suffix: '.dev'
         }))
-        .pipe(gulp.dest(paths.styles.dest))
+        .pipe(gulp.dest(paths.styles.dest, {sourcemaps: true}))
         .pipe(size({title: 'Dev', showFiles: true}))
         .pipe(browserSync.stream());
 }
@@ -55,7 +99,7 @@ function build() {
     return gulp
         .src(paths.styles.src)
         .pipe(plumber({errorHandler: onError}))
-        .pipe(sass())
+        .pipe(compileSass())
         .pipe(postcss([autoprefixer(), cssnano()]))
         .pipe(rename({
             basename: 'baseline',
@@ -81,11 +125,6 @@ function productBuild() {
         .pipe(browserSync.stream());
 }
 
-// A simple task to reload the page
-function reload() {
-    browserSync.reload();
-}
-
 // Initialize browserSync
 function watch() {
     browserSync.init({
@@ -103,13 +142,7 @@ function watch() {
 }
 
 // Expose the tasks
-exports.watch = watch;
-exports.dev = dev;
-exports.build = build;
-exports.product = productBuild;
-
-// Specify if tasks run in series or parallel using `gulp.series` and `gulp.parallel`
-const buildTasks = gulp.parallel(dev, productBuild, watch);
+export { watch, dev, build, productBuild as product };
 
 // Run `gulp` from CLI
-gulp.task('default', buildTasks);
+export default gulp.parallel(dev, productBuild, watch);

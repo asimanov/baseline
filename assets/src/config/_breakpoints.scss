@@ -1,5 +1,6 @@
 /////////////// [BREAKPOINTS] ///////////////
 
+@use 'sass:map';
 @use 'tools';
 
 $bp-min: (
@@ -20,9 +21,9 @@ $bp-max: (
 
 @mixin breakpoint-min($breakpoint) {
 
-  @if map-has-key($bp-min, $breakpoint) {
+  @if map.has-key($bp-min, $breakpoint) {
 
-    $breakpoint-value: map-get($bp-min, $breakpoint);
+    $breakpoint-value: map.get($bp-min, $breakpoint);
 
     @media (min-width: $breakpoint-value) {
       @content;
@@ -33,9 +34,9 @@ $bp-max: (
 
 @mixin breakpoint-max($breakpoint) {
 
-  @if map-has-key($bp-max, $breakpoint) {
+  @if map.has-key($bp-max, $breakpoint) {
 
-    $breakpoint-value: map-get($bp-max, $breakpoint);
+    $breakpoint-value: map.get($bp-max, $breakpoint);
 
     @media (max-width: $breakpoint-value) {
       @content;
