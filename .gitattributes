@@ -1,4 +1,9 @@
 # Keep LF line endings on every platform, so builds and diffs are stable.
 * text=auto eol=lf
+
+# Build output is stored byte for byte.
+assets/dist/** -text
+product/dist/** -text
+
 *.jpg binary
 *.png binary
