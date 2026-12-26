@@ -53,3 +53,13 @@ The demo page is served by Cloudflare at `baseline.antonsimanov.com`. Cloudflare
 - The stylesheets in `assets/dist` and `product/dist` are published as committed, so run `npm run build` and `npx gulp product` (or `npm start`) before pushing a change to the styles.
 
 To see what would be published without publishing: `npx wrangler deploy --dry-run`.
+
+## Licence and credits
+
+Baseline is released under the MIT licence: see `LICENSE`.
+
+- The colours are the [Flexoki](https://stephango.com/flexoki) palette by Steph Ango, MIT licensed.
+- The reset is [normalize.css](https://github.com/necolas/normalize.css) by Nicolas Gallagher and Jonathan Neal, MIT licensed.
+- The demo page's typefaces are under the SIL Open Font License.
+
+The notices these licences ask for are in `THIRD-PARTY-NOTICES.md`, and the typeface licences are in `product/fonts`.
