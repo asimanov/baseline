@@ -1051,6 +1051,25 @@ form > .spec:first-child {
 
 /* Built with */
 
+/* A screenshot for each scheme. The one out of use is not drawn, and being lazy it is not fetched either.
+   The scheme is the reader's choice in the switch, or failing that the system's. */
+
+@media (prefers-color-scheme: light) {
+    :root:not(:has(input[name="color-scheme"][value="dark"]:checked)) .shot--dark {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(input[name="color-scheme"][value="light"]:checked)) .shot--light {
+        display: none;
+    }
+}
+
+:root:has(input[name="color-scheme"][value="light"]:checked) .shot--dark,
+:root:has(input[name="color-scheme"][value="dark"]:checked) .shot--light {
+    display: none;
+}
 
 .built .bsln-card__img {
     aspect-ratio: 16 / 10;
