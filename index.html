@@ -2,1929 +2,1171 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Baseline is a lightweight CSS library built on custom properties and Sass modules. This page shows every element, component and token.">
 
-    <!-- Basic -->
-    <title>Baseline</title>
+  <title>Baseline</title>
 
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700|Roboto+Slab:300,400,700|Merriweather:400,700|Cousine:400,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23100F0F'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23FFFCF0'/%3E%3Crect x='5' y='21' width='22' height='2' fill='%238B7EC8'/%3E%3C/svg%3E">
 
-    <!-- Grid -->
-    <link rel="stylesheet" type="text/css" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap-grid.min.css">
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flexboxgrid/6.3.1/flexboxgrid.min.css" type="text/css" > -->
+  <!-- The library -->
+  <link rel="stylesheet" href="assets/dist/baseline.min.css">
 
-    <!-- Design System -->
-    <link rel="stylesheet" type="text/css" media="all" href="assets/dist/baseline.dev.css">
+  <!-- This page: layout and typefaces only -->
+  <link rel="stylesheet" href="product/dist/style.min.css">
 
-    <!-- Product CSS -->
-    <link rel="stylesheet" type="text/css" media="all" href="product/dist/style.min.css">
+  <script src="product/js/showcase.js" defer></script>
+</head>
 
-    <script src="assets/js/vds.js"></script>
+<body class="page" id="top">
 
-    <script src="https://kit.fontawesome.com/309adc147b.js" crossorigin="anonymous"></script>
+<header class="index">
+  <a class="index__mark" href="#top">Baseline</a>
 
-</html>
-
-<body class="vds-body">
-
-<!-- Browser Warning -->
-<div class="bsln-warning-browser"><i class="fad fa-exclamation-triangle"></i> <span>You are using an outdated browser. Our site may not work optimally or at all in older browsers.</span></div>
-
-<!-- 
-  HTML5 Kitchen sink by @dbox 
-  Modified by @AntonSimanov 
--->
-<main class="bsln-kitchen-sink">
-
-  <div class="bsln-kitchen-sink-nav">
-      
-    <div class="bsln-kitchen-sink-nav__product-logo">
-      <button type="button" name="navMenu" class="menu"><i class="fad fa-bars" aria-hidden="true"></i></button>
-      <span class="title">Contents</span>
-    </div>
-
-    <div class="bsln-kitchen-sink-nav__mode">
-      <label><input name="color-scheme" type="radio" value="light dark" checked> System</label>
-      <label><input name="color-scheme" type="radio" value="light">Light</label>
-      <label><input name="color-scheme" type="radio" value="dark">Dark</label>
-    </div>
-
-    <nav class="bsln-kitchen-sink-nav__container">
-      <h6 class="m-a-0 p-y-1">Markup</h6>
-      <ul>
-        <li><a href="#vds-headers" class="link-to-section">Headers</a></li>
-        <li><a href="#vds-basic-page" class="link-to-section">Basic Content</a></li>
-        <li><a href="#vds-block-quote" class="link-to-section">Block Quote</a></li>
-        <li><a href="#bsln-tables" class="link-to-section">Tables</a></li>
-        <li><a href="#bsln-cards" class="link-to-section">Cards</a></li>
-        <li><a href="#bsln-messages" class="link-to-section">Messages</a></li>
-        <li><a href="#vds-dl" class="link-to-section">Definition List</a></li>
-        <li><a href="#vds-lists" class="link-to-section">List</a></li>
-        <li><a href="#vds-address" class="link-to-section">Address</a></li>
-        <li><a href="#vds-code" class="link-to-section">Code</a></li>
-        <li><a href="#bsln-buttons" class="link-to-section">Buttons</a></li>
-        <li><a href="#bsln-forms" class="link-to-section">Forms</a></li>
-      </ul>
-
-      <h6 class="m-a-0 p-y-1">Usage</h6>
-      <ul>
-        <li><a href="#vds-colors" class="link-to-section">Colors</a></li>
-        <li><a href="#vds-utility" class="link-to-section">Utility</a></li>
-        <li><a href="#vds-variables" class="link-to-section">CSS Custom Props</a></li>
-      </ul>
-    </nav>
-
-    <div class="bsln-kitchen-sink-nav__logo">
-      <span class="p-b-1">Made with 🌿 and ☕</span>
-      <a href="https://antonsimanov.com/" target="_blank" title="Anton Simanov"><img src="https://antonsimanov.com/assets/product/images/asim.svg" alt="ASIM Logo"></a>
-    </div>
-
+  <div class="switch" role="radiogroup" aria-label="Colour scheme">
+    <label><input type="radio" name="color-scheme" value="light dark" checked><span>Auto</span></label>
+    <label><input type="radio" name="color-scheme" value="light"><span>Light</span></label>
+    <label><input type="radio" name="color-scheme" value="dark"><span>Dark</span></label>
   </div>
 
-  <div class="bsln-kitchen-sink-content">
+  <nav class="index__nav" aria-label="Contents">
+    <p class="index__group">Overview</p>
+    <ul>
+      <li><a href="#start">Start</a></li>
+      <li><a href="#built-with">Built with it</a></li>
+    </ul>
+    <p class="index__group">Foundations</p>
+    <ul>
+      <li><a href="#colour">Colour</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#space">Space</a></li>
+    </ul>
+    <p class="index__group">Plain HTML</p>
+    <ul>
+      <li><a href="#text">Text</a></li>
+      <li><a href="#tables">Tables</a></li>
+    </ul>
+    <p class="index__group">Components</p>
+    <ul>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#forms">Forms</a></li>
+      <li><a href="#cards">Cards</a></li>
+      <li><a href="#messages">Messages</a></li>
+    </ul>
+    <p class="index__group">Reference</p>
+    <ul>
+      <li><a href="#utilities">Utilities</a></li>
+      <li><a href="#properties">Custom properties</a></li>
+    </ul>
+  </nav>
 
-  <header class="bsln-bg--black">
-    <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <h6 class="font-family--mono bsln-text--white p-y-1 m-a-0">baseline <span style="color: var(--set-color-light-purple);"><sub style="bottom: -0.5em;">0.0.1</sub></span></h6>
-          </div>
-        </div>
-    </div>
-  </header>
+  <p class="index__foot">MIT licence. Source on <a href="https://github.com/asimanov/baseline">GitHub</a></p>
+</header>
 
-  <section class="bsln-text--white p-y-2" style="background: var(--set-color-base-950)">
-    <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <p class="font-family--mono" style="font-weight: 700;">A lightweight css library composed with CSS custom props &amp; built with sass modules.</p>
-          </div>
-        </div>
-    </div>
-  </section>
+<main class="sheet">
 
-  <section id="vds-headers" class="m-t-2">
-    <div class="container">
+  <!-- Start -->
+  <section class="hero" id="start">
+    <h1 class="hero__word"><span class="hero__guides" aria-hidden="true"><span class="hero__line hero__line--cap"><b>cap height</b></span><span class="hero__line hero__line--x"><b>x-height</b></span><span class="hero__line hero__line--base"><b>baseline</b></span></span>Baseline</h1>
 
-      <div class="row">
-        <div class="col-12">
+    <p class="hero__lead">A lightweight CSS library built on custom properties and Sass modules. It styles plain HTML first, adds a handful of components, and keeps light and dark in one palette.</p>
 
-        <hgroup class="p-y-1">
-          <h1>h1 HTML5 Kitchen Sink</h1>
-          <h2>h2 Back in my quaint <a href="https://www.w3schools.com/tags/" title="garden" target="_blank" rel="noopener noreferrer">garden</a></h2>
-          <h3>h3 Jaunty <a href='#' title="zinnias">zinnias</a> vie with flaunting phlox</h3>
-          <h4>h4 Five or six big jet planes zoomed quickly by the new tower.</h4>
-          <h5>h5 Expect skilled signwriters to use many jazzy, quaint old alphabets effectively.</h5>
-          <h6>h6 Pack my box with five dozen liquor jugs.</h6>
-        </hgroup>
+    <dl class="facts">
+      <div><dt>Minified</dt><dd><output data-stat="size">45.3 kB</output></dd></div>
+      <div><dt>Gzipped</dt><dd><output data-stat="gzip">7.6 kB</output></dd></div>
+      <div><dt>Custom properties</dt><dd><output data-stat="props">146</output></dd></div>
+      <div><dt>JavaScript</dt><dd>None</dd></div>
+    </dl>
 
-        </div>
+    <div class="start">
+      <div>
+        <h2>Link one file</h2>
+        <p>Copy <code>assets/dist/baseline.min.css</code> from the repository into your project and link it before your own styles.</p>
+        <pre class="snippet"><code>&lt;link rel="stylesheet"
+      href="baseline.min.css"&gt;</code></pre>
       </div>
-
-    </div>
-  </section>
-
-  <hr class="m-t-3 m-b-4">
-
-  <section id="vds-basic-page">
-    <div class="container">
-
-        <div class="row">
-          <div class="col-12">
-
-            <header>
-              <nav>
-                <ul>
-                  <li><a href="#" title="Home">Home</a></li>
-                  <li><a href="#" title="About">About</a></li>
-                  <li><a href="#" title="Contact">Contact</a></li>
-                </ul>
-              </nav>
-            </header>
-
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-xs-12 col-md-8">
-
-            <article>
-              <p>This paragraph is nested inside an article. It contains many different, sometimes useful, <a href="https://www.w3schools.com/tags/" title="HTML5 tags">HTML5 tags</a>. Of course there are classics like <em>emphasis</em>, <strong>strong</strong>, and <small>small</small>        but there are many others as well. Hover the following text for abbreviation tag: <abbr title="abbreviation">abbr</abbr>. Similarly, you can use acronym tag like this: <acronym title="For The Win">ftw</acronym>. You can define <del>deleted text</del>        which often gets replaced with <ins>inserted</ins> text.</p>
-              <p>You can also use <kbd>keyboard text</kbd>, which sometimes is styled similarly to the <code>&lt;code&gt;</code> or <samp>samp</samp> tags. Even more specifically, there is a tag just for <var>variables</var>. Not to be mistaken with blockquotes
-                below, the quote tag lets you denote something as <q>quoted text</q>. Lastly don't forget the sub (H<sub>2</sub>O) and sup (E = MC<sup>2</sup>) tags. </p>
-            </article>
-
-          </div>
-
-          <div class="col-xs-12 col-md-4">
-
-            <aside>
-              This is an aside.
-
-              <figure>
-                <img src="https://picsum.photos/536/354" alt="A placeholder image">
-                <figcaption>Fig1. A picture of nothing from <a href="https://picsum.photos" title="Generate a placeholder image" target="_blank">https://picsum.photos</a></figcaption>
-              </figure>
-            </aside>
-
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-12">
-
-            <footer>This is footer for this section</footer>
-
-          </div>
-        </div>
-
-    </div>
-  </section>
-  
-  <hr class="m-y-4">
-
-  <section id="vds-block-quote">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-xs-12 col-md-6">
-
-          <blockquote>
-            <p>Blockquote: I quickly explained that many big jobs involve few hazards</p>
-          </blockquote>
-
-        </div>
-        
-        <div class="col-xs-12 col-md-6">
-
-          <blockquote>
-            <p>This is a mult-line blockquote with a cite reference. People think focus means saying yes to the thing you’ve got to focus on. But that’s not what it means at all. It means saying no to the hundred other good ideas that there are. You have to pick
-              carefully. I’m actually as proud of the things we haven’tdone as the things I have done. Innovation is saying no to 1,000 things. 
-              <cite class="font-size--xs">Steve Jobs – Apple Worldwide Developers’ Conference, 1997 <a href="https://www.google.com" title="google" target="_blank">external link</a></cite>
-            </p>
-          </blockquote>
-          
-        </div>
+      <div>
+        <h2>Name your typefaces</h2>
+        <p>Three properties put your fonts in front of the system stacks. Leave them out and Baseline uses the system fonts.</p>
+        <pre class="snippet"><code>:root {
+  --add-font-sans: "Instrument Sans";
+  --add-font-serif: "Literata";
+  --add-font-mono: "IBM Plex Mono";
+}</code></pre>
       </div>
-
+      <div>
+        <h2>Read rem as pixels</h2>
+        <p>Baseline sets the root font size to 1px, so <code>16rem</code> is 16 pixels. Text sizes grow with the window instead of the root.</p>
+        <pre class="snippet"><code>.note {
+  padding: 16rem;
+  font-size: var(--set-font-size-sm);
+}</code></pre>
+      </div>
     </div>
   </section>
 
-  <hr class="m-y-4">
+  <!-- Built with -->
+  <section id="built-with">
+    <div class="section-head">
+      <h2>Built with it</h2>
+      <p>Baseline runs under three projects by its author. The cards are Baseline's own.</p>
+    </div>
 
-  <section id="bsln-tables" class="p-y-3">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-12">
-
-          <table>
-            <caption>Tables can have captions now.</caption>
-            <thead>
-              <tr>
-                <th class="p-a-1">Person</th>
-                <th class="p-a-1">Number</th>
-                <th class="p-a-1">Third Column</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="p-a-1">Someone Lastname</td>
-                <td class="p-a-1">900</td>
-                <td class="p-a-1">Nullam quis risus eget urna mollis ornare vel eu leo.</td>
-              </tr>
-              <tr>
-                <td class="p-a-1"><a href="#" title="Person Name">Person Name</a></td>
-                <td class="p-a-1">1200</td>
-                <td class="p-a-1">Vestibulum id ligula porta felis euismod semper. Donec ullamcorper nulla non metus auctor fringilla.</td>
-              </tr>
-              <tr>
-                <td class="p-a-1">Another Person</td>
-                <td class="p-a-1">1500</td>
-                <td class="p-a-1">Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nullam id dolor id nibh ultricies vehicula ut id elit.</td>
-              </tr>
-              <tr>
-                <td class="p-a-1">Last One</td>
-                <td class="p-a-1">2800</td>
-                <td class="p-a-1">Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Cras mattis consectetur purus sit amet fermentum.</td>
-              </tr>
-            </tbody>
-          </table>
-
+    <div class="demo-grid built">
+      <article class="bsln-card">
+        <img class="bsln-card__img" src="product/img/built-with-percept-index.jpg" width="960" height="600" alt="The Percept Index home page: a dark layout with illustrated entries arranged as cards." loading="lazy">
+        <div class="bsln-card__header">
+          <span class="bsln-card__title">Percept Index</span>
+          <span class="bsln-card__info">Site</span>
         </div>
-      </div>
-
-      <div class="row p-t-3">
-        <div class="col-xs-12 col-md-4 p-b-3">
-
-          <table class="bsln-table">
-            <caption>Has table class</caption>
-            <thead>
-              <tr>
-                <th class="p-a-1">Person</th>
-                <th class="p-a-1">Number</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="p-a-1">Someone Lastname</td>
-                <td class="p-a-1">900</td>
-              </tr>
-              <tr>
-                <td class="p-a-1"><a href="#" title="Person Name">Person Name</a></td>
-                <td class="p-a-1">1200</td>
-              </tr>
-              <tr>
-                <td class="p-a-1">Another Person</td>
-                <td class="p-a-1">1500</td>
-              </tr>
-              <tr>
-                <td class="p-a-1">Last One</td>
-                <td class="p-a-1">2800</td>
-              </tr>
-            </tbody>
-          </table>
-
+        <div class="bsln-card__body">
+          <p>Field notes, essays and illustration, published with Astro. Baseline supplies the type scale, the colour tokens and the cards.</p>
         </div>
-
-        <div class="col-xs-12 col-md-4 p-b-3">
-
-            <table class="bsln-table bsln-table--row-even">
-              <caption>Has table class row even</caption>
-              <thead>
-                <tr>
-                  <th class="p-a-1">Person</th>
-                  <th class="p-a-1">Number</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="p-a-1">Someone Lastname</td>
-                  <td class="p-a-1">900</td>
-                </tr>
-                <tr>
-                  <td class="p-a-1"><a href="#" title="Person Name">Person Name</a></td>
-                  <td class="p-a-1">1200</td>
-                </tr>
-                <tr>
-                  <td class="p-a-1">Another Person</td>
-                  <td class="p-a-1">1500</td>
-                </tr>
-                <tr>
-                  <td class="p-a-1">Last One</td>
-                  <td class="p-a-1">2800</td>
-                </tr>
-              </tbody>
-            </table>
-  
+        <div class="bsln-card__footer">
+          <a class="bsln-button bsln-button--sm" href="https://perceptindex.com/">Visit perceptindex.com</a>
         </div>
+      </article>
 
-        <div class="col-xs-12 col-md-4 p-b-3">
-
-            <table class="bsln-table bsln-table--row-odd">
-              <caption>Has table class row odd</caption>
-              <thead>
-                <tr>
-                  <th class="p-a-1">Person</th>
-                  <th class="p-a-1">Number</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="p-a-1">Someone Lastname</td>
-                  <td class="p-a-1">900</td>
-                </tr>
-                <tr>
-                  <td class="p-a-1"><a href="#" title="Person Name">Person Name</a></td>
-                  <td class="p-a-1">1200</td>
-                </tr>
-                <tr>
-                  <td class="p-a-1">Another Person</td>
-                  <td class="p-a-1">1500</td>
-                </tr>
-                <tr>
-                  <td class="p-a-1">Last One</td>
-                  <td class="p-a-1">2800</td>
-                </tr>
-              </tbody>
-            </table>
-  
+      <article class="bsln-card">
+        <img class="bsln-card__img" src="product/img/built-with-antonsimanov.jpg" width="960" height="600" alt="The antonsimanov.com home page: a dark layout with a large blue headline and an illustration." loading="lazy">
+        <div class="bsln-card__header">
+          <span class="bsln-card__title">antonsimanov.com</span>
+          <span class="bsln-card__info">Site</span>
         </div>
-      </div>
-
-      <div class="row p-t-3">
-        <div class="col-xs-12 col-md-4 p-b-3">
-
-          <table class="bsln-table bsln-table--caption-bottom">
-            <caption>Has caption on bottom</caption>
-            <thead>
-              <tr>
-                <th class="p-a-1">Person</th>
-                <th class="p-a-1">Number</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="p-a-1">Someone Lastname</td>
-                <td class="p-a-1">900</td>
-              </tr>
-              <tr>
-                <td class="p-a-1"><a href="#" title="Person Name">Person Name</a></td>
-                <td class="p-a-1">1200</td>
-              </tr>
-              <tr>
-                <td class="p-a-1">Another Person</td>
-                <td class="p-a-1">1500</td>
-              </tr>
-              <tr>
-                <td class="p-a-1">Last One</td>
-                <td class="p-a-1">2800</td>
-              </tr>
-            </tbody>
-          </table>
-
+        <div class="bsln-card__body">
+          <p>The portfolio and blog of Anton Simanov, who wrote Baseline. Its coloured headlines are Baseline's text colour utilities at work.</p>
         </div>
+        <div class="bsln-card__footer">
+          <a class="bsln-button bsln-button--sm" href="https://antonsimanov.com/">Visit antonsimanov.com</a>
+        </div>
+      </article>
 
-      </div>
-
+      <article class="bsln-card">
+        <div class="cover" role="img" aria-label="Pandect">Pandect</div>
+        <div class="bsln-card__header">
+          <span class="bsln-card__title">Pandect</span>
+          <span class="bsln-card__info">App</span>
+        </div>
+        <div class="bsln-card__body">
+          <p>A desktop dashboard over a personal knowledge base. Its forms, buttons and colour tokens are Baseline's.</p>
+        </div>
+        <div class="bsln-card__footer">
+          <span class="font-family--mono font-size--xs">Private, so there is no link.</span>
+        </div>
+      </article>
     </div>
   </section>
 
-  <hr class="m-t-2 m-b-4">
-
-  <section id="bsln-cards">
-    <div class="container">
-
-      <div class="row p-y-2">
-
-        <div class="col-xs-12 col-md-4">
-
-          <div class="bsln-card m-b-1">
-            <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-            </div>
-          </div>
-        
-        </div>
-        
-        <div class="col-xs-12 col-md-4">
-        
-          <div class="bsln-card m-b-1">
-            <div class="bsln-card__header">
-              <span class="bsln-card__title">Title 2</span>
-              <span class="bsln-card__info">06/11/2019</span>
-            </div>
-      
-            <div class="bsln-card__body">
-              <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-            </div>
-          </div>
-        
-        </div>
-        
-        <div class="col-xs-12 col-md-4">
-        
-          <div class="bsln-card m-b-1">
-            <div class="bsln-card__header bsln-bg--red bsln-text--white">
-              <span class="bsln-card__title">Title 3</span>
-              <span class="bsln-card__info">06/11/2019</span>
-            </div>
-        
-            <div class="bsln-card__body">
-              <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-            </div>
-        
-            <div class="bsln-card__footer">
-                <a href="#" target="_blank" class="bsln-button bsln-button--primary bsln-button--sm m-0">Call to Action</a>
-            </div>
-          </div>
-        
-        </div>
-            
-      </div>
-
-      <div class="row p-y-2">
-
-          <div class="col-xs-12 col-md-4">
-          
-            <div class="bsln-card m-b-1">
-              <img src="https://picsum.photos/536/354" class="bsln-card__img" alt="A placeholder image">
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-        
-            </div>
-          
-          </div>
-          
-          <div class="col-xs-12 col-md-4">
-          
-            <div class="bsln-card m-b-1">
-              <img src="https://picsum.photos/536/354" class="bsln-card__img" alt="A placeholder image">
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center bsln-bg--green">
-                <a href="#" target="_blank" class="bsln-button bsln-button--outlined bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-          
-          <div class="col-xs-12 col-md-4">
-          
-            <div class="bsln-card m-b-1">
-              <div class="bsln-card__header bsln-bg--blue bsln-text--white">
-                <span class="bsln-card__title ">Title</span>
-                <span class="bsln-card__info">06/11/2019</span>
-              </div>
-      
-              <img src="https://picsum.photos/536/354" class="bsln-card__img" alt="A placeholder image">
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center">
-                <a href="#" target="_blank" class="bsln-button bsln-button--secondary bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-          
-        </div>
-
-        <div class="row p-y-2">
-
-          <div class="col-xs-12 col-md-4">
-          
-            <div class="bsln-card m-b-1">
-              <div class="bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div class="p-y-2 p-x-1">
-                  <h3 class="m-0">A placeholder image</h3>
-                </div>
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-        
-            </div>
-          
-          </div>
-          
-          <div class="col-xs-12 col-md-4">
-          
-            <div class="bsln-card m-b-1">
-              <div class="bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div class="p-y-2 p-x-1">
-                  <h3 class="m-0">A placeholder image</h3>
-                </div>
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center bsln-bg--orange">
-                <a href="#" target="_blank" class="bsln-button bsln-button--outlined-light bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-          
-          <div class="col-xs-12 col-md-4">
-          
-            <div class="bsln-card m-b-1">
-              <div class="bsln-card__header bsln-bg--magenta bsln-text--white">
-                <span class="bsln-card__title ">Title</span>
-                <span class="bsln-card__info">06/11/2019</span>
-              </div>
-      
-              <div class="bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div class="p-y-2 p-x-1">
-                  <h3 class="m-0">A placeholder image</h3>
-                </div>
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center">
-                <a href="#" target="_blank" class="bsln-button bsln-button--secondary bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-          
-        </div>
-
-        <div class="row p-y-2">
-
-          <div class="col-xs-12 col-md-6">
-          
-            <div class="bsln-card bsln-card--hr m-b-1">
-              <div class="bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div class="p-y-2 p-x-1">
-                  <h3 class="m-0">A placeholder image</h3>
-                </div>
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla. Enim veniam occaecat ad cupidatat ipsum in ea veniam.</p>
-              </div>
-        
-            </div>
-          
-          </div>
-
-          <div class="col-xs-12 col-md-6">
-          
-            <div class="bsln-card bsln-card--hr m-b-1">
-              <div class="bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div class="p-y-2 p-x-1">
-                  <h3 class="m-0">A placeholder image</h3>
-                </div>
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center bsln-bg--purple">
-                <a href="#" target="_blank" class="bsln-button bsln-button--outlined-light bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-
-        </div>
-
-        <div class="row p-b-2">
-          <div class="col-12">
-          
-            <div class="bsln-card bsln-card--hr m-b-1">
-              <div class="bsln-card__header bsln-bg--yellow bsln-text--white">
-                <span class="bsln-card__title ">Title</span>
-                <span class="bsln-card__info">06/11/2019</span>
-              </div>
-      
-              <div class="bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div class="p-y-2 p-x-1">
-                  <h3 class="m-0">A placeholder image</h3>
-                </div>
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center">
-                <a href="#" target="_blank" class="bsln-button bsln-button--secondary bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-
-          <div class="col-12">
-          
-            <div class="bsln-card bsln-card--hr m-b-1">
-              <div class="bsln-card__header bsln-card__img-title" style="background-image:url(https://picsum.photos/536/354);">
-                <div>
-                  <span class="bsln-card__title ">A placeholder image</span>
-                  <span class="bsln-card__info">06/11/2019</span>
-                </div>
-                
-              </div>
-      
-              <div class="bsln-card__body">
-                <p class="no-margin">Consectetur duis ex irure aliquip aute ea occaecat sint. Cupidatat nisi laborum fugiat laborum sint labore nulla.</p>
-              </div>
-      
-              <div class="bsln-card__footer justify-content-center">
-                <a href="#" target="_blank" class="bsln-button bsln-button--secondary bsln-button--sm m-0">Call to Action</a>
-              </div>
-        
-            </div>
-          
-          </div>
-        </div>
-
+  <!-- Colour -->
+  <section id="colour">
+    <div class="section-head">
+      <h2>Colour</h2>
+      <p>A paper-to-ink base scale and eight hues, each in a dark and a light cut. Every colour is a custom property, and the theme colours pick the right cut for the scheme with <code>light-dark()</code>.</p>
     </div>
+
+    <noscript><p>The swatches and values on this page are read from the stylesheet with a short script. Turn JavaScript on to see them.</p></noscript>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Base</h3>
+        <p>Fourteen steps from ink to paper. Body text and background sit at the two ends and swap in the dark scheme.</p>
+      </header>
+      <div class="spec__demo">
+        <div class="ramp" data-render="base"></div>
+      </div>
+      <aside class="spec__notes">
+        <p>Properties</p>
+        <ul>
+          <li><code>--set-color-base-{step}</code></li>
+          <li><code>--set-color-base</code></li>
+          <li><code>--set-color-base-inverse</code></li>
+          <li><code>--set-color-text</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Hues</h3>
+        <p>Each hue has a dark cut for light backgrounds and a light cut for dark ones. The plain name, such as <code>--set-color-red</code>, resolves to whichever suits the scheme.</p>
+      </header>
+      <div class="spec__demo">
+        <div class="hues" data-render="hues"></div>
+        <p class="legend"><i></i> The cut in use for the current scheme</p>
+      </div>
+      <aside class="spec__notes">
+        <p>Properties</p>
+        <ul>
+          <li><code>--set-color-{hue}</code></li>
+          <li><code>--set-color-dark-{hue}</code></li>
+          <li><code>--set-color-light-{hue}</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Roles</h3>
+        <p>Named jobs that point at the palette. Change <code>--set-color-primary</code> once and buttons, focus and accents follow.</p>
+      </header>
+      <div class="spec__demo demo-scroll">
+        <table class="ref ref--fixed-end" data-render="roles">
+          <thead><tr><th scope="col">Property</th><th scope="col">Declared as</th><th scope="col">Now</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-text--{colour}</code></li>
+          <li><code>bsln-bg--{colour}</code></li>
+        </ul>
+      </aside>
+    </article>
   </section>
 
-  <hr class="m-y-4">
-
-  <section id="bsln-messages">
-    <div class="container">
-
-      <div class="row p-y-2">
-
-        <div class="col-12">
-          <span>This message only shows when css grid is not supported:</span>
-          <div class="bsln-warning-browser display-block"><i class="fad fa-exclamation-triangle"></i> <span>You are using an outdated browser. Our site may not work optimally or at all in older browsers.</span></div>
-        </div>
-
-      </div>
-
+  <!-- Type -->
+  <section id="type">
+    <div class="section-head">
+      <h2>Type</h2>
+      <p>Headings and interface text use the sans, running text the serif, code the mono. Sizes are fluid: each is a fixed number of pixels plus a share of the window width.</p>
     </div>
-  </section>
 
-  <hr class="m-y-4">
+    <article class="spec spec--wide">
+      <header class="spec__head">
+        <h3>Typefaces</h3>
+        <p>Pick a set to see the whole page change. Each choice only sets the three <code>--add-font-*</code> properties.</p>
+      </header>
+      <div class="spec__demo demo-stack">
+        <div class="choices" role="radiogroup" aria-label="Typeface set">
+          <label><input type="radio" name="typeface" value="proposed" checked><b>Instrument Sans, Literata, IBM Plex Mono</b><span>This page's set</span></label>
+          <label><input type="radio" name="typeface" value="percept"><b>DM Sans, DM Serif Display, DM Mono</b><span>The set Percept Index uses</span></label>
+          <label><input type="radio" name="typeface" value="system"><b>System fonts</b><span>Baseline with nothing added</span></label>
+        </div>
 
-  <section id="vds-dl">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-12">
-
-          <dl>
-            <dt>Definition List Title</dt>
-            <dd>Definition list division.</dd>
-            <dt>Kitchen Sink</dt>
-            <dd>Used in expressions to describe work in which all conceivable (and some inconceivable) sources have been mined. In this case, a bunch of markup.</dd>
-            <dt>aside</dt>
-            <dd>Defines content aside from the page content</dd>
-            <dt>blockquote</dt>
-            <dd>Defines a section that is quoted from another source</dd>
-          </dl>
-        
+        <div class="faces">
+          <div class="face">
+            <p class="face__sample font-family--sans" aria-hidden="true">Aa</p>
+            <p class="face__name"><output data-face="--set-font-sans">Instrument Sans</output></p>
+            <p class="face__glyphs font-family--sans">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+            <p class="demo-label">Sans: headings, buttons, tables, forms</p>
+          </div>
+          <div class="face">
+            <p class="face__sample font-family--serif" aria-hidden="true">Aa</p>
+            <p class="face__name"><output data-face="--set-font-serif">Literata</output></p>
+            <p class="face__glyphs font-family--serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+            <p class="demo-label">Serif: body text, quotations, cards</p>
+          </div>
+          <div class="face">
+            <p class="face__sample font-family--mono" aria-hidden="true">Aa</p>
+            <p class="face__name"><output data-face="--set-font-mono">IBM Plex Mono</output></p>
+            <p class="face__glyphs font-family--mono">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+            <p class="demo-label">Mono: code and small labels</p>
+          </div>
         </div>
       </div>
+    </article>
 
-    </div>  
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Heading scale</h3>
+        <p>Six levels, heavy, with a line height of 1.2. The size on the right is measured in your window; resize it and the numbers move.</p>
+      </header>
+      <div class="spec__demo scale">
+        <div class="scale__row"><h1>Hamburgefonstiv</h1><p class="scale__meta"><b>h1</b><span data-token="--set-font-size-h1">14px + 2vw</span><output data-px></output></p></div>
+        <div class="scale__row"><h2>Hamburgefonstiv</h2><p class="scale__meta"><b>h2</b><span data-token="--set-font-size-h2">14px + 1.5vw</span><output data-px></output></p></div>
+        <div class="scale__row"><h3>Hamburgefonstiv</h3><p class="scale__meta"><b>h3</b><span data-token="--set-font-size-h3">14px + 1.25vw</span><output data-px></output></p></div>
+        <div class="scale__row"><h4>Hamburgefonstiv</h4><p class="scale__meta"><b>h4</b><span data-token="--set-font-size-h4">14px + 1vw</span><output data-px></output></p></div>
+        <div class="scale__row"><h5>Hamburgefonstiv</h5><p class="scale__meta"><b>h5</b><span data-token="--set-font-size-h5">14px + 0.75vw</span><output data-px></output></p></div>
+        <div class="scale__row"><h6>Hamburgefonstiv</h6><p class="scale__meta"><b>h6</b><span data-token="--set-font-size-h6">14px + 0.5vw</span><output data-px></output></p></div>
+      </div>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>h1</code> to <code>h6</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--set-font-size-h1</code> to <code>-h6</code></li>
+          <li><code>--set-font-heading</code></li>
+          <li><code>--set-font-weight-heavy</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Text sizes</h3>
+        <p>Six sizes for everything that is not a heading. Body text is <code>base</code>.</p>
+      </header>
+      <div class="spec__demo scale">
+        <div class="scale__row"><p class="font-size--xl">Set on the baseline</p><p class="scale__meta"><b>xl</b><span data-token="--set-font-size-xl">12px + 2vw</span><output data-px></output></p></div>
+        <div class="scale__row"><p class="font-size--lg">Set on the baseline</p><p class="scale__meta"><b>lg</b><span data-token="--set-font-size-lg">12px + 1.5vw</span><output data-px></output></p></div>
+        <div class="scale__row"><p class="font-size--md">Set on the baseline</p><p class="scale__meta"><b>md</b><span data-token="--set-font-size-md">12px + 1vw</span><output data-px></output></p></div>
+        <div class="scale__row"><p class="font-size--base">Set on the baseline</p><p class="scale__meta"><b>base</b><span data-token="--set-font-size-base">12px + 0.5vw</span><output data-px></output></p></div>
+        <div class="scale__row"><p class="font-size--sm">Set on the baseline</p><p class="scale__meta"><b>sm</b><span data-token="--set-font-size-sm">12px + 0.25vw</span><output data-px></output></p></div>
+        <div class="scale__row"><p class="font-size--xs">Set on the baseline</p><p class="scale__meta"><b>xs</b><span data-token="--set-font-size-xs">12px</span><output data-px></output></p></div>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>font-size--xl</code></li>
+          <li><code>font-size--lg</code></li>
+          <li><code>font-size--md</code></li>
+          <li><code>font-size--base</code></li>
+          <li><code>font-size--sm</code></li>
+          <li><code>font-size--xs</code></li>
+          <li><code>font-family--sans</code></li>
+          <li><code>font-family--serif</code></li>
+          <li><code>font-family--mono</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--set-font-size-{size}</code></li>
+          <li><code>--set-font-line-height</code></li>
+          <li><code>--set-font-letter-spacing</code></li>
+        </ul>
+      </aside>
+    </article>
   </section>
 
-  <hr class="m-t-3 m-b-4">
-
-  <section id="vds-lists">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-xs-12 col-md-6">
-
-          <ul>
-            <li>Unordered List item one
-              <ul>
-                <li>Nested list item
-                  <ul>
-                    <li>Level 3, item one</li>
-                    <li>Level 3, item two</li>
-                    <li>Level 3, item three</li>
-                    <li>Level 3, item four</li>
-                  </ul>
-                </li>
-                <li>List item two</li>
-                <li>List item three</li>
-                <li>List item four</li>
-              </ul>
-            </li>
-            <li>List item two</li>
-            <li>List item three</li>
-            <li>List item four</li>
-          </ul>
-        
-        </div>
-
-        <div class="col-xs-12 col-md-6">  
-
-          <ol>
-            <li>List item one
-              <ol>
-                <li>List item one
-                  <ol>
-                    <li>List item one</li>
-                    <li>List item two</li>
-                    <li>List item three</li>
-                    <li>List item four</li>
-                  </ol>
-                </li>
-                <li>List item two</li>
-                <li>List item three</li>
-                <li>List item four</li>
-              </ol>
-            </li>
-            <li>List item two</li>
-            <li>List item three</li>
-            <li>List item four</li>
-          </ol>
-
-        </div>
-      </div>
-    
+  <!-- Space -->
+  <section id="space">
+    <div class="section-head">
+      <h2>Space</h2>
+      <p>One spacing step of 16 pixels, ten multiples of it, and five breakpoints.</p>
     </div>
-  </section>
 
-  <hr class="m-y-4">
-
-  <section id="vds-address">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-12">
-
-          <address>1 Infinite Loop<br>
-          Cupertino, CA 95014<br>
-          United States</address>
-        
-        </div>
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Spacing steps</h3>
+        <p>Utility classes read as property, side, step: <code>p-x-2</code> is 32 pixels of padding left and right, <code>m-t-0</code> removes the top margin.</p>
+      </header>
+      <div class="spec__demo">
+        <ol class="steps">
+          <li style="--n:1"><b>1</b><span>16px</span><i></i></li>
+          <li style="--n:2"><b>2</b><span>32px</span><i></i></li>
+          <li style="--n:3"><b>3</b><span>48px</span><i></i></li>
+          <li style="--n:4"><b>4</b><span>64px</span><i></i></li>
+          <li style="--n:5"><b>5</b><span>80px</span><i></i></li>
+          <li style="--n:6"><b>6</b><span>96px</span><i></i></li>
+          <li style="--n:7"><b>7</b><span>112px</span><i></i></li>
+          <li style="--n:8"><b>8</b><span>128px</span><i></i></li>
+          <li style="--n:9"><b>9</b><span>144px</span><i></i></li>
+          <li style="--n:10"><b>10</b><span>160px</span><i></i></li>
+        </ol>
       </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>p-{side}-{step}</code></li>
+          <li><code>m-{side}-{step}</code></li>
+        </ul>
+        <p>Sides</p>
+        <ul>
+          <li><code>a</code> all</li>
+          <li><code>t</code> <code>b</code> <code>l</code> <code>r</code></li>
+          <li><code>x</code> left and right</li>
+          <li><code>y</code> top and bottom</li>
+        </ul>
+        <p>Steps</p>
+        <ul>
+          <li><code>0</code> to <code>10</code></li>
+        </ul>
+      </aside>
+    </article>
 
-    </div>
-  </section>
-
-  <hr class="m-y-4">
-
-  <section id="vds-code">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-12">
-
-    <pre>
-pre {
-  display: block;
-  padding: 7px;
-  background-color: #F5F5F5;
-  border: 1px solid #E1E1E8;
-  border-radius: 3px;
-  white-space: pre-wrap;
-  word-break: break-all;
-  font-family: Menlo, Monaco;
-  line-height: 160%;
-}</pre>
-
-        </div>
-
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Breakpoints</h3>
+        <p>Available to Sass as <code>breakpoint-min()</code> and <code>breakpoint-max()</code>, and to scripts as custom properties.</p>
+      </header>
+      <div class="spec__demo demo-scroll">
+        <table class="bsln-table bsln-table--row-odd">
+          <thead>
+            <tr><th scope="col" class="p-a-1">Name</th><th scope="col" class="p-a-1">From</th><th scope="col" class="p-a-1">Up to</th><th scope="col" class="p-a-1">Block below it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-a-1">xs</td><td class="p-a-1">320px</td><td class="p-a-1">319.98px</td><td class="p-a-1"><code>display-block-xs</code></td></tr>
+            <tr><td class="p-a-1">sm</td><td class="p-a-1">480px</td><td class="p-a-1">479.98px</td><td class="p-a-1"><code>display-block-sm</code></td></tr>
+            <tr><td class="p-a-1">md</td><td class="p-a-1">768px</td><td class="p-a-1">767.98px</td><td class="p-a-1"><code>display-block-md</code></td></tr>
+            <tr><td class="p-a-1">lg</td><td class="p-a-1">992px</td><td class="p-a-1">991.98px</td><td class="p-a-1"><code>display-block-lg</code></td></tr>
+            <tr><td class="p-a-1">xl</td><td class="p-a-1">1200px</td><td class="p-a-1">1199.98px</td><td class="p-a-1"><code>display-block-xl</code></td></tr>
+          </tbody>
+        </table>
       </div>
-
-    </div>
+      <aside class="spec__notes">
+        <p>Properties</p>
+        <ul>
+          <li><code>--set-bp-min-{name}</code></li>
+          <li><code>--set-bp-max-{name}</code></li>
+        </ul>
+        <p>Sass</p>
+        <ul>
+          <li><code>breakpoint-min(md)</code></li>
+          <li><code>breakpoint-max(md)</code></li>
+        </ul>
+      </aside>
+    </article>
   </section>
 
-  <hr class="m-y-4">
+  <!-- Text -->
+  <section id="text">
+    <div class="section-head">
+      <h2>Text</h2>
+      <p>Plain HTML with no classes. Baseline resets margins on headings and paragraphs, so the spacing between blocks is yours to set.</p>
+    </div>
 
-  <section id="bsln-buttons" class="p-y-2">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-12">
-          <button type="button" name="button">system button</button>  
-          <input type="button" name="input" value="Input Button">
-          <input type="submit" name="submit" value="Input Submit">
-          <input type="reset" name="reset" value="Input Reset">
-          <input type="button" name="disabled" value="Disabled Button" disabled>
-        </div>
-
-        <div class="col-12 p-t-2">
-          <button class="bsln-button block-sm">default</button>
-          <a href="#" class="bsln-button block-sm">link button</a>
-          <button class="bsln-button bsln-button--outlined block-sm">outlined</button>
-          <button class="bsln-button bsln-button--disabled block-sm" disabled>disabled</button>
-        </div>
-
-        <div class="col-12 p-t-2">
-          <button class="bsln-button bsln-button--primary block-sm">primary</button>
-          <button class="bsln-button bsln-button--secondary block-sm">secondary</button>
-          <button class="bsln-button bsln-button--inverse block-sm">dark</button>
-          <button class="bsln-button block-sm">default</button>
-          <button class="bsln-button bsln-button--white block-sm">white</button>
-        </div>
-
-        <div class="col-12 p-t-2">
-          <button class="bsln-button bsln-button--xl block-sm">extra large</button>
-          <button class="bsln-button bsln-button--lg block-sm">large</button>
-          <button class="bsln-button block-sm">default</button>
-          <button class="bsln-button bsln-button--sm block-sm">small</button>
-          <button class="bsln-button bsln-button--xs block-sm">extra small</button>
-        </div>
-
-        <div class="col-12 p-t-2">
-          <div class="bsln-button-group">
-            <button class="bsln-button bsln-button--primary">Button</button><button class="bsln-button bsln-button--secondary">Button</button><button class="bsln-button bsln-button--inverse">Button</button><button class="bsln-button">Button</button><button class="bsln-button bsln-button--white">Button</button>
-          </div>
-        </div>
-
-        <div class="col-12 p-t-2">
-          <div class="bsln-button-group">
-            <button class="bsln-button">Button</button><button class="bsln-button">Button</button1><button class="bsln-button">Button</button>
-          </div>
-        </div>
-
-        <div class="col-12 p-t-2">
-          <div class="bsln-button-group">
-            <button class="bsln-button bsln-button--outlined">Button</button><button class="bsln-button bsln-button--outlined">Button</button><button class="bsln-button bsln-button--outlined">Button</button>
-          </div>
-        </div>
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Running text</h3>
+        <p>Inline elements as Baseline draws them.</p>
+      </header>
+      <div class="spec__demo prose">
+        <p>Body text is set in the serif at a line height of 1.7. Use <strong>strong</strong> for weight and <em>emphasis</em> for stress. A <a href="#colour">link inside the page</a> carries a two-pixel underline in the secondary colour, and a <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark">link to another site</a> gains an arrow without any extra markup.</p>
+        <p>Baseline highlights <mark>marked text</mark> in a colour that changes with the scheme. It also styles <abbr title="Cascading Style Sheets">CSS</abbr> abbreviations, <small>small print</small>, <del>deleted</del> and <ins>inserted</ins> text, subscripts as in H<sub>2</sub>O and superscripts as in 10<sup>3</sup>. Inline <code>code</code> sits in a tinted box, and <kbd>Ctrl</kbd> + <kbd>K</kbd> uses the mono.</p>
       </div>
-    
-    </div>
-  </section>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>p</code></li>
+          <li><code>strong</code> <code>em</code></li>
+          <li><code>a</code></li>
+          <li><code>mark</code></li>
+          <li><code>abbr</code> <code>small</code></li>
+          <li><code>del</code> <code>ins</code></li>
+          <li><code>sub</code> <code>sup</code></li>
+          <li><code>code</code> <code>kbd</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--link-color</code></li>
+          <li><code>--link-style-color</code></li>
+          <li><code>--highlight-color</code></li>
+        </ul>
+      </aside>
+    </article>
 
-  <hr class="m-t-3 m-b-4">
-  
-  <section id="bsln-forms">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-12">
-
-          <form>
-            <p>
-              <label for="example-input-email">Email address</label>
-              <input type="email" id="example-input-email" placeholder="Enter email">
-            </p>
-            <p>
-              <label for="example-input-password1">Number</label>
-              <input type="number" id="example-input-number" placeholder="Number">
-            </p>
-            <p>
-              <label for="example-input-password">Password</label>
-              <input type="password" id="example-input-password" placeholder="Password">
-            </p>
-            <p>
-              <label for="example-input-search">Search</label>
-              <input type="search" id="example-input-serach" placeholder="Search ..">
-            </p>
-            <p>
-              <label for="example-input-tel">Telephone number</label>
-              <input type="tel" id="example-input-tel" placeholder="Telephone number">
-            </p>
-
-            <p>
-              <label for="example-input-text">Text</label>
-              <input type="text" id="example-input-text" placeholder="Enter some text here">
-            </p>
-            <p>
-              <label for="example-input-url">Url</label>
-              <input type="url" id="example-input-url" placeholder="Enter a url here">
-            </p>
-            <p>
-              <label for="example-input-color">Color</label>
-              <input type="color" id="example-inupt-color" placeholder="#fff">
-            </p>
-            <p>
-              <label for="example-input-date">Date</label>
-              <input type="date" id="example-input-date" placeholder="date">
-            </p>
-            <p>
-              <label for="example-input-date-time">Date / Time</label>
-              <input type="datetime" id="example-input-date-time" placeholder="date / time">
-            </p>
-            <p>
-              <label for="example-input-date-time-local">Date / Time local</label>
-              <input type="datetime-local" id="example-input-date-time-local" placeholder="date / time local">
-            </p>
-            <p>
-              <label for="example-input-month">Month</label>
-              <input type="month" id="example-input-month" placeholder="Month">
-            </p>
-            <p>
-              <label for="example-input-week">Week</label>
-              <input type="week" id="example-input-week" placeholder="Week">
-            </p>
-            <p>
-              <label for="example-input-time">Time</label>
-              <input type="time" id="example-input-time" placeholder="Time">
-            </p>
-            <p>
-              <label for="example-select1">Example select</label>
-              <select id="example-select1">
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-              </select>
-            </p>
-            <p>
-              <label for="example-select2">Example multiple select</label>
-              <select multiple id="example-select2">
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-              </select>
-            </p>
-            <p>
-              <label for="example-textarea">Example textarea</label>
-              <textarea id="example-textarea" rows="3"></textarea>
-            </p>
-            <p>
-              <label for="example-input-file">File input</label>
-              <input type="file" id="example-input-file">
-            </p>
-            <fieldset>
-              <legend>I am legend</legend>
-              <div>
-                <label>
-                  <input type="radio" name="options-radio-1" id="option1" value="option1" checked> Option one is this and that&mdash;be sure to include why it's great
-                </label>
-              </div>
-
-              <div>
-                <label>
-                  <input type="radio" name="options-radio-2" id="option2" value="option2"> Option two can be something else and selecting it will deselect option one
-                </label>
-              </div>
-              <div>
-                <label>
-                  <input type="radio" name="options-radio-3" id="option3" value="option3" disabled> Option three is disabled
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>I am also legend</legend>
-              <input type="checkbox"> Check me out
-              <input type="checkbox"> Or check me out
-            </fieldset>
-            <p>
-              <button type="button" name="button">Button</button>
-              <input type="button" name="input" value="Input Button">
-              <input type="submit" name="submit" value="Submit Button">
-              <input type="reset" name="reset" value="Reset Button">
-            </p>
-          </form>
-        
-        </div>
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Lists</h3>
+        <p>Unordered, ordered, nested, and a definition list.</p>
+      </header>
+      <div class="spec__demo demo-grid">
+        <ul>
+          <li>Reset</li>
+          <li>Configuration
+            <ul>
+              <li>Colours</li>
+              <li>Fonts</li>
+              <li>Breakpoints</li>
+            </ul>
+          </li>
+          <li>Element defaults</li>
+          <li>Components</li>
+          <li>Utilities</li>
+        </ul>
+        <ol>
+          <li>Link the stylesheet</li>
+          <li>Name your typefaces</li>
+          <li>Write plain HTML</li>
+          <li>Add a component where you need one
+            <ol>
+              <li>Pick its class</li>
+              <li>Adjust its properties</li>
+            </ol>
+          </li>
+        </ol>
+        <dl>
+          <dt>Baseline</dt>
+          <dd>The line most letters sit on.</dd>
+          <dt>x-height</dt>
+          <dd>The height of a lowercase x above the baseline.</dd>
+          <dt>Cap height</dt>
+          <dd>The height of a flat capital such as H.</dd>
+        </dl>
       </div>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>ul</code> <code>ol</code> <code>li</code></li>
+          <li><code>dl</code> <code>dt</code> <code>dd</code></li>
+        </ul>
+      </aside>
+    </article>
 
-      <div class="row p-y-3">
-
-        <div class="bsln-form-container">
-          <form action="" method="" id="form" name="form" class="validate" novalidate="" autocomplete="off">
-            
-            <!-- Inputs -->
-            <div class="row">
-      
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="text" id="formFirstName" type="text" class="bsln-input" placeholder="Jonny" required>
-                  <label class="bsln-label" for="formFirstName">First Name</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-              
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="text" id="formLastName" type="text" class="bsln-input" placeholder="Appleseed" required>
-                  <label class="bsln-label" for="formLastName">Last Name</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-      
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="text" id="formEmail" type="text" class="bsln-input" placeholder="Jonny.Appleseed@company.com" required>
-                  <label class="bsln-label" for="formEmail">Email</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-      
-            </div>
-            
-            <div class="row">
-      
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="text" id="formUsername" type="text" class="bsln-input" placeholder="SpoonMan87" required>
-                  <label class="bsln-label" for="formUsername">Username</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-              
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="password" id="formPassword" type="text" class="bsln-input" placeholder="At least 8 characters" required>
-                  <label class="bsln-label" for="formPassword">Password</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-      
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="password" id="formConfirmPassword" type="text" class="bsln-input" placeholder="Passwords must match" required>
-                  <label class="bsln-label" for="formConfirmPassword">Confirm Password</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-      
-            </div>
-      
-            <div class="row">
-              
-              <div class="col-xs-12 col-md-6 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="text" id="hasError" type="text" class="bsln-input vds-error" placeholder="Oh No!" required>
-                  <label class="bsln-label" for="hasError">Has Error</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-              </div>
-      
-              <div class="col-xs-12 col-md-6 p-y-1">
-                <div class="bsln-input-container"> 
-                  <input type="text" id="formDisabled" type="text" class="bsln-input" placeholder="Jane Appleseed" required disabled="disabled">
-                  <label class="bsln-label" for="formDisabled">Disabled</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-      
-            </div>
-            
-            <!-- Selection -->
-            <div class="row">
-              
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-select-container"> 
-                  <select class="bsln-select" id="formSelect1" required>
-                    <option></option>
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5</option>
-                  </select>
-                  <label class="bsln-label" for="formSelect1">Make Your Selection</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-              </div>
-              
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-select-container"> 
-                  <select class="bsln-select vds-error" id="formSelect2" required>
-                    <option></option>
-                    <option selected="selected">1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5</option>
-                  </select>
-                  <label class="bsln-label" for="formSelect2">You Selected Wrong</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-              </div>
-              
-              <div class="col-xs-12 col-md-4 p-y-1">
-                <div class="bsln-select-container"> 
-                  <select class="bsln-select" id="formSelect3" required disabled="disabled">
-                    <option></option>
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5</option>
-                  </select>
-                  <label class="bsln-label" for="formSelect3">Selection disabled</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-              </div>
-              
-            </div>
-            
-            <div class="row">
-      
-              <div class="col-12 p-y-1">
-                <div class="bsln-input-group">
-                  
-                <div class="bsln-input-container"> 
-                  <input type="text" id="formSearch" type="text" class="bsln-input" placeholder="..." required>
-                  <label class="bsln-label" for="formSearch">Search</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              
-              <div class="bsln-select-container"> 
-                  <select class="bsln-select" id="formSearchSelect" required>
-                    <option></option>
-                    <option>Option 1</option>
-                    <option>Option 2</option>
-                    <option>Option 3</option>
-                    <option>Option 4</option>
-                    <option>Option 5</option>
-                  </select>
-                  <label class="bsln-label" for="formSearchSelect">Refine Your Search</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-                  
-                  <button class="bsln-button">Submit</button>
-                
-                </div>
-              </div>
-             
-              </div>
-             
-            
-            <!-- Textarea -->
-            <div class="row">
-              
-              <div class="col-xs-12 col-md-6 p-y-1">
-                <div class="bsln-textarea-container"> 
-                  <textarea id="formTextarea" class="bsln-textarea" required></textarea>
-                  <label class="bsln-label" for="formTextarea">Write some stuff...</label>
-                  <span class="bsln-validation-error">$error message</span>
-                </div>
-              </div>
-              
-              <div class="col-xs-12 col-md-6 p-y-1">
-                <div class="bsln-textarea-container"> 
-                  <textarea id="formTextarea2" class="bsln-textarea vds-error" required></textarea>
-                  <label class="bsln-label" for="formTextarea2">Write some stuff with error...</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-              </div>
-              
-              <div class="col-xs-12 col-md-12 p-y-1">
-                <div class="bsln-textarea-container"> 
-                  <textarea id="formTextarea3" class="bsln-textarea" disabled="disabled" required></textarea>
-                  <label class="bsln-label" for="formTextarea3">You can't write anything because this is disabled...</label>
-                  <span class="bsln-validation-error">You done messed up A-A-Ron!</span>
-                </div>
-              </div>
-              
-            </div>
-            
-            <!-- Checkbox -->
-            <div class="row">
-              
-              <div class="col-xs-12 col-md-6">
-                <fieldset class="bsln-fieldset">
-                  <legend class="bsln-legend">Checkbox Fieldset</legend>
-                  <div class="bsln-checkbox-container">
-                    <input class="bsln-checkbox" id="truth" type="checkbox" name="historical-figures-1" value="truth" checked>
-                    <label class="bsln-label" for="truth">Sojourner Truth</label>
-                  </div>
-                  <div class="bsln-checkbox-container">
-                    <input class="bsln-checkbox" id="douglass" type="checkbox" name="historical-figures-2" value="douglass">
-                    <label class="bsln-label" for="douglass">Frederick Douglass</label>
-                  </div>
-                  <div class="bsln-checkbox-container">
-                    <input class="bsln-checkbox" id="washington" type="checkbox" name="historical-figures-3" value="washington">
-                    <label class="bsln-label" for="washington">Booker T. Washington</label>
-                  </div>
-                  <div class="bsln-checkbox-container">
-                    <input class="bsln-checkbox" id="carver" type="checkbox" name="historical-figures-4" disabled>
-                    <label class="bsln-label" for="carver">George Washington Carver</label>
-                  </div>
-                </fieldset>
-              </div>
-              
-              <div class="col-xs-12 col-md-6">
-                <fieldset class="bsln-fieldset">
-                  <legend class="bsln-legend">Radio Fieldset</legend>
-                  <div class="bsln-radio-container">
-                    <input class="bsln-radio" id="truthRadio" type="radio" name="historical-figures-1" value="truthRadio" checked>
-                    <label class="bsln-label" for="truthRadio">Sojourner Truth</label>
-                  </div>
-                  <div class="bsln-radio-container">
-                    <input class="bsln-radio" id="douglassRadio" type="radio" name="historical-figures-1" value="douglassRadio">
-                    <label class="bsln-label" for="douglassRadio">Frederick Douglass</label>
-                  </div>
-                  <div class="bsln-radio-container">
-                    <input class="bsln-radio" id="washingtonRadio" type="radio" name="historical-figures-1" value="washingtonRadio">
-                    <label class="bsln-label" for="washingtonRadio">Booker T. Washington</label>
-                  </div>
-                  <div class="bsln-radio-container">
-                    <input class="bsln-radio" id="carverRadio" type="radio" name="historical-figures-1" disabled>
-                    <label class="bsln-label" for="carverRadio">George Washington Carver</label>
-                  </div>
-                </fieldset>
-              </div>
-              
-            </div>
-      
-            <div class="row padding-top-1">
-      
-              <div class="col-xs-12">
-                <button class="bsln-button">Submit</button>
-              </div>
-      
-            </div>
-      
-          </form>
-        </div>
-
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Quotation and rule</h3>
+        <p>A block quotation gets a bar and an opening mark. A citation switches to the sans, and a horizontal rule is dashed.</p>
+      </header>
+      <div class="spec__demo demo-stack">
+        <blockquote>
+          <p>Typography exists to honor content.</p>
+          <cite>Robert Bringhurst, The Elements of Typographic Style</cite>
+        </blockquote>
+        <hr>
+        <address>
+          Baseline is written by Anton Simanov.<br>
+          Source: <a href="https://github.com/asimanov/baseline">github.com/asimanov/baseline</a>
+        </address>
       </div>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>blockquote</code></li>
+          <li><code>cite</code></li>
+          <li><code>hr</code></li>
+          <li><code>address</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--bq-font</code></li>
+          <li><code>--cite-font</code></li>
+        </ul>
+      </aside>
+    </article>
 
-    </div>
-  </section>
-
-  <!-- 
-  HTML5 Kitchen sink technically ends here.
-  Everything below this point is not part of it. 
-  -->
-
-  <hr class="m-t-2 m-b-4">
-
-  <!-- 
-  Colors
-  -->
-  <section id="vds-colors">
-    <div class="container">
-
-      <div class="row">
-    
-        <div class="col-xs-12 col-md-6">
-          <div class="row">
-
-            <div class="col-6">
-              <div class="col" style="background:var(--set-color-base-black);"><br></div>
-              <div class="col" style="background:var(--set-color-base-950);"><br></div>
-              <div class="col" style="background:var(--set-color-base-900);"><br></div>
-              <div class="col" style="background:var(--set-color-base-850);"><br></div>
-              <div class="col" style="background:var(--set-color-base-800);"><br></div>
-              <div class="col" style="background:var(--set-color-base-700);"><br></div>
-              <div class="col" style="background:var(--set-color-base-600);"><br></div>
-              <div class="col" style="background:var(--set-color-base-500);"><br></div>
-              <div class="col" style="background:var(--set-color-base-300);"><br></div>
-              <div class="col" style="background:var(--set-color-base-200);"><br></div>
-              <div class="col" style="background:var(--set-color-base-150);"><br></div>
-              <div class="col" style="background:var(--set-color-base-100);"><br></div>
-              <div class="col" style="background:var(--set-color-base-50);"><br></div>
-              <div class="col" style="background:var(--set-color-base-white);"><br></div>
-            </div>
-
-            <div class="col-6">
-              <div class="bsln-color-card">
-                <div class="bsln-color-card__info">
-                  <div class="bsln-color-card__title">
-                    <span class="bsln-color-card__name">Base Colors</span>
-                  </div>
-                  <ul>
-                    <li>var(<span>--set-color-base-black</span>)</li>
-                    <li>var(<span>--set-color-base-950</span>)</li>
-                    <li>var(<span>--set-color-base-900</span>)</li>
-                    <li>var(<span>--set-color-base-850</span>)</li>
-                    <li>var(<span>--set-color-base-800</span>)</li>
-                    <li>var(<span>--set-color-base-700</span>)</li>
-                    <li>var(<span>--set-color-base-600</span>)</li>
-                    <li>var(<span>--set-color-base-500</span>)</li>
-                    <li>var(<span>--set-color-base-300</span>)</li>
-                    <li>var(<span>--set-color-base-200</span>)</li>
-                    <li>var(<span>--set-color-base-150</span>)</li>
-                    <li>var(<span>--set-color-base-100</span>)</li>
-                    <li>var(<span>--set-color-base-50</span>)</li>
-                    <li>var(<span>--set-color-base-white</span>)</li>                              
-                  </ul>
-                </div>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-
-        <div class="col-xs-12 col-md-6">
-          <div class="row">
-
-            <div class="col-6">
-              <div class="col" style="background:var(--set-color-dark-red);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-orange);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-yellow);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-green);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-cyan);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-blue);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-purple);"><br></div>
-              <div class="col" style="background:var(--set-color-dark-magenta);"><br></div>
-            </div>
-
-            <div class="col-6">
-              <div class="bsln-color-card">
-                <div class="bsln-color-card__info">
-                  <div class="bsln-color-card__title">
-                    <span class="bsln-color-card__name">Dark Colors</span>
-                  </div>
-                  <ul>
-                    <li>var(<span>--set-color-dark-red</span>)</li>
-                    <li>var(<span>--set-color-dark-orange</span>)</li>
-                    <li>var(<span>--set-color-dark-yellow</span>)</li>
-                    <li>var(<span>--set-color-dark-green</span>)</li>
-                    <li>var(<span>--set-color-dark-cyan</span>)</li>
-                    <li>var(<span>--set-color-dark-blue</span>)</li>
-                    <li>var(<span>--set-color-dark-purple</span>)</li>
-                    <li>var(<span>--set-color-dark-magenta</span>)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            
-          </div>
-
-          <div class="row">
-
-            <div class="col-6">
-              <div class="col" style="background:var(--set-color-light-red);"><br></div>
-              <div class="col" style="background:var(--set-color-light-orange);"><br></div>
-              <div class="col" style="background:var(--set-color-light-yellow);"><br></div>
-              <div class="col" style="background:var(--set-color-light-green);"><br></div>
-              <div class="col" style="background:var(--set-color-light-cyan);"><br></div>
-              <div class="col" style="background:var(--set-color-light-blue);"><br></div>
-              <div class="col" style="background:var(--set-color-light-purple);"><br></div>
-              <div class="col" style="background:var(--set-color-light-magenta);"><br></div>
-            </div>
-
-            <div class="col-6">
-              <div class="bsln-color-card">
-                <div class="bsln-color-card__info">
-                  <div class="bsln-color-card__title">
-                    <span class="bsln-color-card__name">Light Colors</span>
-                  </div>
-                  <ul>
-                    <li>var(<span>--set-color-light-red</span>)</li>
-                    <li>var(<span>--set-color-light-orange</span>)</li>
-                    <li>var(<span>--set-color-light-yellow</span>)</li>
-                    <li>var(<span>--set-color-light-green</span>)</li>
-                    <li>var(<span>--set-color-light-cyan</span>)</li>
-                    <li>var(<span>--set-color-light-blue</span>)</li>
-                    <li>var(<span>--set-color-light-purple</span>)</li>
-                    <li>var(<span>--set-color-light-magenta</span>)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-    
-      </div> <!-- row -->
-      
-      <div class="row">
-    
-        <div class="col-12">
-          <div class="row">
-            <div class="col" style="background:var(--set-color-primary);"><br></div>
-            <div class="col" style="background:var(--set-color-secondary);"><br></div>
-          </div>
-        </div>
-        
-        <div class="col-xs-12 col-md-6 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-primary);"></span>
-                <span class="bsln-color-card__name">Primary</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-primary</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-secondary);"></span>
-                <span class="bsln-color-card__name">Secondary</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-secondary</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- row -->
-
-      <div class="row">
-    
-        <div class="col-12">
-          <div class="row">
-            <div class="col" style="background:var(--set-color-success);"><br></div>
-            <div class="col" style="background:var(--set-color-error);"><br></div>
-            <div class="col" style="background:var(--set-color-info);"><br></div>
-            <div class="col" style="background:var(--set-color-warning);"><br></div>
-          </div>
-        </div>
-        
-        <div class="col-xs-12 col-md-3 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-success);"></span>
-                <span class="bsln-color-card__name">Utility: success</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-success</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-    
-        <div class="col-xs-12 col-md-3 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-error);"></span>
-                <span class="bsln-color-card__name">Utility: error</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-error</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xs-12 col-md-3 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-info);"></span>
-                <span class="bsln-color-card__name">Utility: info</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-info</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xs-12 col-md-3 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-warning);"></span>
-                <span class="bsln-color-card__name">Utility: warning</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-warning</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- row -->
-
-      <div class="row">
-    
-        <div class="col-12">
-          <div class="row">
-            <div class="col" style="background:var(--set-color-body-bg);"><br></div>
-            <div class="col" style="background:var(--set-color-body-text);"><br></div>
-          </div>
-        </div>
-        
-        <div class="col-xs-12 col-md-6 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-body-bg);"></span>
-                <span class="bsln-color-card__name">Body Background</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-body-bg</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-    
-        <div class="col-xs-12 col-md-6 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-body-text);"></span>
-                <span class="bsln-color-card__name">Body Text</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-body-text</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- row -->
-
-      <div class="row">
-    
-        <div class="col-12">
-          <div class="row">
-            <div class="col" style="background:var(--set-color-text-gray);"><br></div>
-            <div class="col" style="background:var(--set-color-border-color);"><br></div>
-            <div class="col" style="background:var(--set-color-shadow-color);"><br></div>
-          </div>
-        </div>
-
-        <div class="col-xs-12 col-md-4 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-text-gray);"></span>
-                <span class="bsln-color-card__name">Text: Gray</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-text-gray</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-        
-        <div class="col-xs-12 col-md-4 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-border-color);"></span>
-                <span class="bsln-color-card__name">Border Color</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-border-color</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-    
-        <div class="col-xs-12 col-md-4 p-y-1">    
-          <div class="bsln-color-card">
-            <div class="bsln-color-card__info">
-              <div class="bsln-color-card__title">
-                <span class="bsln-color-card__chip" style="background:var(--set-color-shadow-color);"></span>
-                <span class="bsln-color-card__name">Shadow Color</span>
-              </div>
-              <ul>
-                <li>var(<span>--set-color-shadow-color</span>)</li>                               
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- row -->
-      
-    </div>
-  </section>
-
-  <hr class="m-y-4">
-
-  <section id="vds-utility">
-    <div class="container">
-
-      <div class="row p-y-2">
-
-        <div class="col-12">
-          <h3>Basic Utilities</h3>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Display</h6>
-          <ul>
-            <li><code>.display-block</code></li>
-            <li><code>.display-inline-block</code></li>
-            <li><code>.display-inline</code></li>
-            <li><code>.display-flex</code></li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Display block by breakpoints</h6>
-          <ul>
-            <li><code>.display-block-xs</code></li>
-            <li><code>.display-block-sm</code></li>
-            <li><code>.display-block-md</code></li>
-            <li><code>.display-block-lg</code></li>
-            <li><code>.display-block-xl</code></li>
-          </ul>
-        </div>
-
-        <div class="col-12 p-b-1">
-<pre class="bsln">
-.bsln {
-  --bg: var(--set-color-base-black);
-  --color: var(--set-color-base-white);
-  --font: var(--set-font-code);
-  --font-size: var(--set-font-size-base);
-  --text-align: left;
-
-  background: var(--bg);
-  color: var(--color);
-  font-family: var(--font);
-  font-size: var(--font-size);
-  text-align: var(--text-align);
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Code</h3>
+        <p>Inline code and preformatted blocks. Blocks wrap long lines instead of scrolling.</p>
+      </header>
+      <div class="spec__demo demo-stack">
+        <p>The scheme follows the system until <code>color-scheme</code> is set on the root element.</p>
+<pre>:root {
+  color-scheme: dark;
 }
-</pre>
-        </div>
-        
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Background Colors</h6>
-          <code>class="bsln-bg"</code>
-          <ul class="p-t-1">
-            <li><code class="bsln-bg--primary bsln-text--white">.bsln-bg--primary</code></li>
-            <li><code class="bsln-bg--secondary bsln-text--white">.bsln-bg--secondary</code></li>
-            <li><code class="bsln-bg--base">.bsln-bg--base</code></li>
-            <li><code class="bsln-bg--base-inverse bsln-text--base">.bsln-bg--base-inverse</code></li>
-            <li><code class="bsln-bg--text bsln-text--base">.bsln-bg--text</code></li>
-            <li><code class="bsln-bg--white bsln-text--black">.bsln-bg--white</code></li>
-            <li><code class="bsln-bg--black bsln-text--white">.bsln-bg--black</code></li>
-            <li><code class="bsln-bg--red bsln-text--white">.bsln-bg--red</code></li>
-            <li><code class="bsln-bg--orange bsln-text--white">.bsln-bg--orange</code></li>
-            <li><code class="bsln-bg--yellow bsln-text--white">.bsln-bg--yellow</code></li>
-            <li><code class="bsln-bg--green bsln-text--white">.bsln-bg--green</code></li>
-            <li><code class="bsln-bg--cyan bsln-text--white">.bsln-bg--cyan</code></li>
-            <li><code class="bsln-bg--blue bsln-text--white">.bsln-bg--blue</code></li>
-            <li><code class="bsln-bg--purple bsln-text--white">.bsln-bg--purple</code></li>
-            <li><code class="bsln-bg--magenta bsln-text--white">.bsln-bg--magenta</code></li>
-          </ul>
-        </div>
 
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Text Colors</h6>
-          <code>class="bsln-text"</code>
-          <ul class="p-t-1">
-            <li><code class="bsln-text--primary">.bsln-text--primary</code></li>
-            <li><code class="bsln-text--secondary">.bsln-text--secondary</code></li>
-            <li><code class="bsln-text--base bsln-bg--base-inverse">.bsln-text--base</code></li>
-            <li><code class="bsln-text--base-inverse bsln-bg--base">.bsln-text--base-inverse</code></li>
-            <li><code class="bsln-text--text">.bsln-text--text</code></li>
-            <li><code class="bsln-text--white bsln-bg--black">.bsln-text--white</code></li>
-            <li><code class="bsln-text--black bsln-bg--white">.bsln-text--black</code></li>
-            <li><code class="bsln-text--red">.bsln-text--red</code></li>
-            <li><code class="bsln-text--orange">.bsln-text--orange</code></li>
-            <li><code class="bsln-text--yellow">.bsln-text--yellow</code></li>
-            <li><code class="bsln-text--green">.bsln-text--green</code></li>
-            <li><code class="bsln-text--cyan">.bsln-text--cyan</code></li>
-            <li><code class="bsln-text--blue">.bsln-text--blue</code></li>
-            <li><code class="bsln-text--purple">.bsln-text--purple</code></li>
-            <li><code class="bsln-text--magenta">.bsln-text--magenta</code></li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Padding</h6>
-          <span class="display-block m-b-1">$spacer: 16rem * #</span>
-          <span class="display-block m-b-1">#: 1 to 10</span>
-          <ul>
-            <li><code>.p-a-#</code> - all</li>
-            <li><code>.p-t-#</code> - top</li>
-            <li><code>.p-b-#</code> - bottom</li>
-            <li><code>.p-l-#</code> - left</li>
-            <li><code>.p-r-#</code> - right</li>
-            <li><code>.p-x-#</code> - left and right</li>
-            <li><code>.p-y-#</code> - top and bottom</li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Margin</h6>
-          <span class="display-block m-b-1">$spacer: 16rem * #</span>
-          <span class="display-block m-b-1">#: 1 to 10</span>
-          <ul>
-            <li><code>.m-a-#</code> - all</li>
-            <li><code>.m-t-#</code> - top</li>
-            <li><code>.m-b-#</code> - bottom</li>
-            <li><code>.m-l-#</code> - left</li>
-            <li><code>.m-r-#</code> - right</li>
-            <li><code>.m-x-#</code> - left and right</li>
-            <li><code>.m-y-#</code> - top and bottom</li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Padding Reset</h6>
-          <ul>
-            <li><code>.p-a-0</code> - all</li>
-            <li><code>.p-t-0</code> - top</li>
-            <li><code>.p-b-0</code> - bottom</li>
-            <li><code>.p-l-0</code> - left</li>
-            <li><code>.p-r-0</code> - right</li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Margin Reset</h6>
-          <ul>
-            <li><code>.m-a-0</code> - all</li>
-            <li><code>.m-t-0</code> - top</li>
-            <li><code>.m-b-0</code> - bottom</li>
-            <li><code>.m-l-0</code> - left</li>
-            <li><code>.m-r-0</code> - right</li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Font Family</h6>
-          <ul>
-            <li><code class="font-family--serif">.font-family--serif</code></li>
-            <li><code class="font-family--sans">.font-family--sans</code></li>
-            <li><code class="font-family--mono">.font-family--mono</code></li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Font Sizes</h6>
-          <ul>
-            <li><code class="font-size--xs">font-size--xs</code></li>
-            <li><code class="font-size--sm">font-size--sm</code></li>
-            <li><code class="font-size--base">font-size--base</code></li>
-            <li><code class="font-size--md">font-size--md</code></li>
-            <li><code class="font-size--lg">font-size--lg</code></li>
-            <li><code class="font-size--xl">font-size--xl</code></li>
-          </ul>
-        </div>
-
-        <div class="col-xs-12 col-md-6 p-b-1">
-          <h6>Text Align</h6>
-          <ul>
-            <li><code class="text-align--left display-block">text-align--left</code></li>
-            <li><code class="text-align--center display-block">text-align--center</code></li>
-            <li><code class="text-align--right display-block">text-align--right</code></li>
-          </ul>
-        </div>
-
+.note {
+  background: light-dark(var(--set-color-base-100), var(--set-color-base-950));
+}</pre>
       </div>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>code</code></li>
+          <li><code>pre</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--code-bg</code></li>
+          <li><code>--code-font-weight</code></li>
+          <li><code>--code-padding</code></li>
+          <li><code>--pre-bg</code></li>
+          <li><code>--pre-padding</code></li>
+        </ul>
+      </aside>
+    </article>
+  </section>
 
+  <!-- Tables -->
+  <section id="tables">
+    <div class="section-head">
+      <h2>Tables</h2>
+      <p>A plain table gets rules between rows and a heavier line under the head. The table class adds the sans, a tinted head and optional striping.</p>
     </div>
-  </section>
 
-  <hr class="m-t-2 m-b-4">
-
-  <!-- 
-  Variables
-  -->
-  <section id="vds-variables">
-      <div class="container">
-  
-        <div class="row">
-      
-          <div class="col-12">
-<pre>element.style {
-  --add-font-sans: Roboto;
-  --add-font-serif: Merriweather;
-  --add-font-mono: Cousine;
-}</pre>
-
-<pre>:root:has(input[name=color-scheme][value="light dark"]:checked) {
-  color-scheme: light dark;
-}</pre>
-
-<pre>:root {
-  --highlight-color: light-dark(hotpink,lime);
-  color-scheme: light dark;
-}</pre>
-
-<pre>:root {
-  --add-font-sans: "";
-  --add-font-serif: "";
-  --add-font-mono: "";
-  --set-font-size-xs: 12rem;
-  --set-font-size-sm: calc(12rem + 0.25vw);
-  --set-font-size-base: calc(12rem + 0.5vw);
-  --set-font-size-md: calc(12rem + 1vw);
-  --set-font-size-lg: calc(12rem + 1.5vw);
-  --set-font-size-xl: calc(12rem + 2vw);
-  --set-font-size-h1: calc(14rem + 2vw);
-  --set-font-size-h2: calc(14rem + 1.5vw);
-  --set-font-size-h3: calc(14rem + 1.25vw);
-  --set-font-size-h4: calc(14rem + 1vw);
-  --set-font-size-h5: calc(14rem + 0.75vw);
-  --set-font-size-h6: calc(14rem + 0.5vw);
-  --set-font-line-height: 1.7;
-  --set-font-weight-light: 300;
-  --set-font-weight-base: 400;
-  --set-font-weight-heavy: 700;
-  --set-font-letter-spacing: 0.5rem;
-  --set-font-serif: var(--add-font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
-  --set-font-sans: var(--add-font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --set-font-mono: var(--add-font-mono), Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --set-font-html: var(--set-font-serif);
-  --set-font-body: var(--set-font-serif);
-  --set-font-heading: var(--set-font-sans);
-  --set-font-code: var(--set-font-mono);
-  --set-color-base-black: #100f0f;
-  --set-color-base-950: #1c1b1a;
-  --set-color-base-900: #282726;
-  --set-color-base-850: #343331;
-  --set-color-base-800: #403e3c;
-  --set-color-base-700: #575653;
-  --set-color-base-600: #6f6e69;
-  --set-color-base-500: #878580;
-  --set-color-base-300: #b7b5ac;
-  --set-color-base-200: #cecdc3;
-  --set-color-base-150: #dad8ce;
-  --set-color-base-100: #e6e4d9;
-  --set-color-base-50: #f2f0e5;
-  --set-color-base-white: #fffcf0;
-  --set-color-dark-red: #af3029;
-  --set-color-dark-orange: #bc5215;
-  --set-color-dark-yellow: #ad8301;
-  --set-color-dark-green: #66800b;
-  --set-color-dark-cyan: #24837b;
-  --set-color-dark-blue: #205ea6;
-  --set-color-dark-purple: #5e409d;
-  --set-color-dark-magenta: #a02f6f;
-  --set-color-light-red: #d14d41;
-  --set-color-light-orange: #da702c;
-  --set-color-light-yellow: #d0a215;
-  --set-color-light-green: #879a39;
-  --set-color-light-cyan: #3aa99f;
-  --set-color-light-blue: #4385be;
-  --set-color-light-purple: #8b7ec8;
-  --set-color-light-magenta: #ce5d97;
-  --set-color-base: light-dark(var(--set-color-base-white),var(--set-color-base-black));
-  --set-color-base-inverse: light-dark(var(--set-color-base-black),var(--set-color-base-white));
-  --set-color-text: light-dark(var(--set-color-base-black),var(--set-color-base-white));
-  --set-color-red: light-dark(var(--set-color-dark-red),var(--set-color-light-red));
-  --set-color-orange: light-dark(var(--set-color-dark-orange),var(--set-color-light-orange));
-  --set-color-yellow: light-dark(var(--set-color-dark-yellow),var(--set-color-light-yellow));
-  --set-color-green: light-dark(var(--set-color-dark-green),var(--set-color-light-green));
-  --set-color-cyan: light-dark(var(--set-color-dark-cyan),var(--set-color-light-cyan));
-  --set-color-blue: light-dark(var(--set-color-dark-blue),var(--set-color-light-blue));
-  --set-color-purple: light-dark(var(--set-color-dark-purple),var(--set-color-light-purple));
-  --set-color-magenta: light-dark(var(--set-color-dark-magenta),var(--set-color-light-magenta));
-  --set-color-white: #fff;
-  --set-color-black: #000;
-  --set-color-primary: var(--set-color-dark-purple);
-  --set-color-secondary: var(--set-color-dark-cyan);
-  --set-color-success: var(--set-color-dark-green);
-  --set-color-error: var(--set-color-dark-red);
-  --set-color-info: var(--set-color-dark-blue);
-  --set-color-warning: var(--set-color-dark-orange);
-  --set-color-body-bg: light-dark(var(--set-color-base-white),var(--set-color-base-black));
-  --set-color-body-text: light-dark(var(--set-color-base-black),var(--set-color-base-white));
-  --set-color-text-gray: var(--set-color-base-800);
-  --set-color-border-color: var(--set-color-base-300);
-  --set-color-shadow-color: var(--set-color-base-600);
-  --set-bp-min-xs: 320px;
-  --set-bp-min-sm: 480px;
-  --set-bp-min-md: 768px;
-  --set-bp-min-lg: 992px;
-  --set-bp-min-xl: 1200px;
-  --set-bp-max-xs: 319.98px;
-  --set-bp-max-sm: 479.98px;
-  --set-bp-max-md: 767.98px;
-  --set-bp-max-lg: 991.98px;
-  --set-bp-max-xl: 1199.98px;
-}</pre>
-          </div>
-                  
-        </div> <!-- row -->
-  
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Plain table</h3>
+        <p>No classes. Cell padding is left to you; this one uses the spacing utilities.</p>
+      </header>
+      <div class="spec__demo demo-scroll">
+        <table>
+          <caption>The Sass modules that make up Baseline</caption>
+          <thead>
+            <tr><th scope="col" class="p-r-2 p-y-1">Module</th><th scope="col" class="p-r-2 p-y-1">Holds</th><th scope="col" class="p-y-1">Output</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-r-2 p-y-1">reset</td><td class="p-r-2 p-y-1">normalize.css and a short local reset</td><td class="p-y-1">Element rules</td></tr>
+            <tr><td class="p-r-2 p-y-1">config</td><td class="p-r-2 p-y-1">Colours, fonts, breakpoints, mixins</td><td class="p-y-1">Custom properties</td></tr>
+            <tr><td class="p-r-2 p-y-1">init</td><td class="p-r-2 p-y-1">Defaults for text, links, tables, buttons, forms</td><td class="p-y-1">Element rules</td></tr>
+            <tr><td class="p-r-2 p-y-1">layout</td><td class="p-r-2 p-y-1">Page-level font settings</td><td class="p-y-1">Element rules</td></tr>
+            <tr><td class="p-r-2 p-y-1">components</td><td class="p-r-2 p-y-1">Buttons, cards, forms, tables, code, quotations, messages</td><td class="p-y-1">Classes</td></tr>
+            <tr><td class="p-r-2 p-y-1">utilities</td><td class="p-r-2 p-y-1">Spacing, display, text, colour</td><td class="p-y-1">Classes</td></tr>
+          </tbody>
+        </table>
       </div>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>table</code></li>
+          <li><code>caption</code></li>
+          <li><code>thead</code> <code>th</code> <code>td</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Table class</h3>
+        <p>Striping starts on the even or the odd row, and the caption can move below.</p>
+      </header>
+      <div class="spec__demo demo-grid demo-grid--two">
+        <div class="demo-scroll">
+          <p class="demo-label">Even rows</p>
+          <table class="bsln-table bsln-table--row-even">
+            <thead><tr><th scope="col" class="p-a-1">File</th><th scope="col" class="p-a-1">For</th></tr></thead>
+            <tbody>
+              <tr><td class="p-a-1">baseline.min.css</td><td class="p-a-1">Production</td></tr>
+              <tr><td class="p-a-1">baseline.dev.css</td><td class="p-a-1">Debugging, with a source map</td></tr>
+              <tr><td class="p-a-1">entry.scss</td><td class="p-a-1">Building your own</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo-scroll">
+          <p class="demo-label">Odd rows, caption below</p>
+          <table class="bsln-table bsln-table--row-odd bsln-table--caption-bottom">
+            <caption>Commands in the repository</caption>
+            <thead><tr><th scope="col" class="p-a-1">Command</th><th scope="col" class="p-a-1">Does</th></tr></thead>
+            <tbody>
+              <tr><td class="p-a-1">npm install</td><td class="p-a-1">Fetches the build tools</td></tr>
+              <tr><td class="p-a-1">npm start</td><td class="p-a-1">Builds, watches and serves this page</td></tr>
+              <tr><td class="p-a-1">npm run build</td><td class="p-a-1">Writes the minified file</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-table</code></li>
+          <li><code>bsln-table--row-even</code></li>
+          <li><code>bsln-table--row-odd</code></li>
+          <li><code>bsln-table--caption-bottom</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--row-color</code></li>
+          <li><code>--thead-color</code></li>
+          <li><code>--bg-color</code></li>
+          <li><code>--color</code></li>
+        </ul>
+      </aside>
+    </article>
   </section>
 
-  <footer class="m-t-4">
-    <section class="bsln-bg--black">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-md-6 p-y-2 font-size--xs">
-                  <a href="https://github.com/asimanov/variable-design-system" title="Baseline CSS Library Repo" target="_blank" style="color: var(--set-color-base-white);">
-                  <i class="fab fa-github"></i>
-                      <span>view repo</span>
-                  </a>
-                </div>
-            </div>
-        </div>
-    </section>
-  </footer>
+  <!-- Buttons -->
+  <section id="buttons">
+    <div class="section-head">
+      <h2>Buttons</h2>
+      <p>Native buttons are styled as they come. The button class gives the same look to links and adds colours, sizes and groups.</p>
+    </div>
 
-  </div>
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Native buttons</h3>
+        <p>No classes.</p>
+      </header>
+      <div class="spec__demo demo-row">
+        <button type="button">Button</button>
+        <input type="button" value="Input button">
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+        <button type="button" disabled>Disabled</button>
+      </div>
+      <aside class="spec__notes">
+        <p>Elements</p>
+        <ul>
+          <li><code>button</code></li>
+          <li><code>input[type=button]</code></li>
+          <li><code>input[type=submit]</code></li>
+          <li><code>input[type=reset]</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Button class</h3>
+        <p>Works on buttons and links alike.</p>
+      </header>
+      <div class="spec__demo demo-stack">
+        <div>
+          <p class="demo-label">Colours</p>
+          <div class="demo-row">
+            <button type="button" class="bsln-button">Default</button>
+            <button type="button" class="bsln-button bsln-button--primary">Primary</button>
+            <button type="button" class="bsln-button bsln-button--secondary">Secondary</button>
+            <button type="button" class="bsln-button bsln-button--inverse">Inverse</button>
+            <button type="button" class="bsln-button bsln-button--outlined">Outlined</button>
+            <a href="#buttons" class="bsln-button">A link</a>
+            <button type="button" class="bsln-button bsln-button--disabled" disabled>Disabled</button>
+          </div>
+        </div>
+        <div>
+          <p class="demo-label">Sizes</p>
+          <div class="demo-row">
+            <button type="button" class="bsln-button bsln-button--xl">Extra large</button>
+            <button type="button" class="bsln-button bsln-button--lg">Large</button>
+            <button type="button" class="bsln-button">Default</button>
+            <button type="button" class="bsln-button bsln-button--sm">Small</button>
+            <button type="button" class="bsln-button bsln-button--xs">Extra small</button>
+          </div>
+        </div>
+        <div>
+          <p class="demo-label">Groups</p>
+          <div class="demo-stack">
+            <div class="bsln-button-group">
+              <button type="button" class="bsln-button">Day</button><button type="button" class="bsln-button">Week</button><button type="button" class="bsln-button">Month</button>
+            </div>
+            <div class="bsln-button-group">
+              <button type="button" class="bsln-button bsln-button--primary">Save</button><button type="button" class="bsln-button bsln-button--secondary">Preview</button><button type="button" class="bsln-button bsln-button--inverse">Discard</button>
+            </div>
+            <div class="bsln-button-group">
+              <button type="button" class="bsln-button bsln-button--outlined">Left</button><button type="button" class="bsln-button bsln-button--outlined">Centre</button><button type="button" class="bsln-button bsln-button--outlined">Right</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-button</code></li>
+          <li><code>bsln-button--primary</code></li>
+          <li><code>bsln-button--secondary</code></li>
+          <li><code>bsln-button--inverse</code></li>
+          <li><code>bsln-button--outlined</code></li>
+          <li><code>bsln-button--disabled</code></li>
+          <li><code>bsln-button--xl</code></li>
+          <li><code>bsln-button--lg</code></li>
+          <li><code>bsln-button--sm</code></li>
+          <li><code>bsln-button--xs</code></li>
+          <li><code>bsln-button-group</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--btn-bg</code></li>
+          <li><code>--btn-color</code></li>
+          <li><code>--btn-border</code></li>
+          <li><code>--btn-border-radius</code></li>
+          <li><code>--btn-padding</code></li>
+          <li><code>--btn-margin</code></li>
+        </ul>
+      </aside>
+    </article>
+  </section>
+
+  <!-- Forms -->
+  <section id="forms">
+    <div class="section-head">
+      <h2>Forms</h2>
+      <p>Fields with a label that rests inside the field and moves up once there is a value. The label follows the control in the markup, and the control needs <code>required</code> for the label to know when it is empty.</p>
+    </div>
+
+    <form action="#forms" novalidate autocomplete="off">
+
+      <article class="spec">
+        <header class="spec__head">
+          <h3>Text fields</h3>
+          <p>Resting, filled, in error and disabled.</p>
+        </header>
+        <div class="spec__demo bsln-form-container">
+          <div class="demo-grid">
+            <div class="bsln-input-container">
+              <input class="bsln-input" type="text" id="field-name" placeholder="As it appears on your site" required>
+              <label class="bsln-label" for="field-name">Project name</label>
+            </div>
+            <div class="bsln-input-container">
+              <input class="bsln-input" type="url" id="field-url" value="https://perceptindex.com" required>
+              <label class="bsln-label" for="field-url">Address</label>
+            </div>
+            <div class="bsln-input-container">
+              <input class="bsln-input bsln-error" type="text" inputmode="email" id="field-email" value="anton@" required aria-describedby="field-email-error">
+              <label class="bsln-label" for="field-email">Email</label>
+              <span class="bsln-validation-error" id="field-email-error">Enter a full email address.</span>
+            </div>
+            <div class="bsln-input-container">
+              <input class="bsln-input" type="text" id="field-version" required disabled>
+              <label class="bsln-label" for="field-version">Version (set by the build)</label>
+            </div>
+          </div>
+        </div>
+        <aside class="spec__notes">
+          <p>Classes</p>
+          <ul>
+            <li><code>bsln-form-container</code></li>
+            <li><code>bsln-input-container</code></li>
+            <li><code>bsln-input</code></li>
+            <li><code>bsln-label</code></li>
+            <li><code>bsln-error</code></li>
+            <li><code>bsln-validation-error</code></li>
+          </ul>
+          <p>Properties</p>
+          <ul>
+            <li><code>--form-color-base</code></li>
+            <li><code>--form-color-focus</code></li>
+            <li><code>--form-color-error</code></li>
+            <li><code>--form-font-family</code></li>
+            <li><code>--form-font-size</code></li>
+          </ul>
+        </aside>
+      </article>
+
+      <article class="spec">
+        <header class="spec__head">
+          <h3>Select, text area and group</h3>
+          <p>The same label behaviour on other controls, and a group that joins a field, a select and a button into one row.</p>
+        </header>
+        <div class="spec__demo bsln-form-container demo-stack">
+          <div class="demo-grid demo-grid--two">
+            <div class="bsln-select-container">
+              <select class="bsln-select" id="field-part" required>
+                <option></option>
+                <option>Colour</option>
+                <option>Type</option>
+                <option>Forms</option>
+                <option>Cards</option>
+              </select>
+              <label class="bsln-label" for="field-part">Part of the library</label>
+            </div>
+            <div class="bsln-select-container">
+              <select class="bsln-select bsln-error" id="field-scheme" required aria-describedby="field-scheme-error">
+                <option></option>
+                <option selected>Neither</option>
+                <option>Light</option>
+                <option>Dark</option>
+              </select>
+              <label class="bsln-label" for="field-scheme">Scheme</label>
+              <span class="bsln-validation-error" id="field-scheme-error">Choose light or dark.</span>
+            </div>
+          </div>
+          <div class="bsln-textarea-container">
+            <textarea class="bsln-textarea" id="field-notes" rows="4" required></textarea>
+            <label class="bsln-label" for="field-notes">Notes</label>
+          </div>
+          <div class="bsln-input-group">
+            <div class="bsln-input-container">
+              <input class="bsln-input" type="search" id="field-search" placeholder="A class or property" required>
+              <label class="bsln-label" for="field-search">Search</label>
+            </div>
+            <div class="bsln-select-container">
+              <select class="bsln-select" id="field-scope" required>
+                <option></option>
+                <option>Classes</option>
+                <option>Properties</option>
+              </select>
+              <label class="bsln-label" for="field-scope">In</label>
+            </div>
+            <button type="button" class="bsln-button">Find</button>
+          </div>
+        </div>
+        <aside class="spec__notes">
+          <p>Classes</p>
+          <ul>
+            <li><code>bsln-select-container</code></li>
+            <li><code>bsln-select</code></li>
+            <li><code>bsln-textarea-container</code></li>
+            <li><code>bsln-textarea</code></li>
+            <li><code>bsln-input-group</code></li>
+          </ul>
+        </aside>
+      </article>
+
+      <article class="spec">
+        <header class="spec__head">
+          <h3>Checkboxes and radios</h3>
+          <p>Drawn by the label, so they match across browsers. Each sits in a fieldset with a legend.</p>
+        </header>
+        <div class="spec__demo bsln-form-container">
+          <div class="demo-grid demo-grid--two">
+            <fieldset class="bsln-fieldset">
+              <legend class="bsln-legend">Include</legend>
+              <div class="bsln-checkbox-container">
+                <input class="bsln-checkbox" type="checkbox" id="check-reset" name="include-reset" checked>
+                <label class="bsln-label" for="check-reset">Reset</label>
+              </div>
+              <div class="bsln-checkbox-container">
+                <input class="bsln-checkbox" type="checkbox" id="check-components" name="include-components" checked>
+                <label class="bsln-label" for="check-components">Components</label>
+              </div>
+              <div class="bsln-checkbox-container">
+                <input class="bsln-checkbox" type="checkbox" id="check-utilities" name="include-utilities">
+                <label class="bsln-label" for="check-utilities">Utilities</label>
+              </div>
+              <div class="bsln-checkbox-container">
+                <input class="bsln-checkbox" type="checkbox" id="check-print" name="include-print" disabled>
+                <label class="bsln-label" for="check-print">Print styles (not available)</label>
+              </div>
+            </fieldset>
+            <fieldset class="bsln-fieldset">
+              <legend class="bsln-legend">Output</legend>
+              <div class="bsln-radio-container">
+                <input class="bsln-radio" type="radio" id="radio-min" name="output" value="min" checked>
+                <label class="bsln-label" for="radio-min">Minified</label>
+              </div>
+              <div class="bsln-radio-container">
+                <input class="bsln-radio" type="radio" id="radio-dev" name="output" value="dev">
+                <label class="bsln-label" for="radio-dev">With a source map</label>
+              </div>
+              <div class="bsln-radio-container">
+                <input class="bsln-radio" type="radio" id="radio-both" name="output" value="both">
+                <label class="bsln-label" for="radio-both">Both</label>
+              </div>
+              <div class="bsln-radio-container">
+                <input class="bsln-radio" type="radio" id="radio-none" name="output" value="none" disabled>
+                <label class="bsln-label" for="radio-none">Neither (not available)</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="p-t-1">
+            <button type="button" class="bsln-button bsln-button--primary">Build</button>
+            <button type="reset" class="bsln-button bsln-button--outlined">Start over</button>
+          </div>
+        </div>
+        <aside class="spec__notes">
+          <p>Classes</p>
+          <ul>
+            <li><code>bsln-fieldset</code></li>
+            <li><code>bsln-legend</code></li>
+            <li><code>bsln-checkbox-container</code></li>
+            <li><code>bsln-checkbox</code></li>
+            <li><code>bsln-radio-container</code></li>
+            <li><code>bsln-radio</code></li>
+          </ul>
+        </aside>
+      </article>
+
+    </form>
+  </section>
+
+  <!-- Cards -->
+  <section id="cards">
+    <div class="section-head">
+      <h2>Cards</h2>
+      <p>A card is a body with optional parts around it: a header with a title and a short note, an image, a footer. Use the parts you need.</p>
+    </div>
+
+    <article class="spec spec--wide">
+      <header class="spec__head">
+        <h3>Parts</h3>
+        <p>Body only, with a header, and with a coloured header and a footer.</p>
+      </header>
+      <div class="spec__demo demo-grid">
+        <div class="bsln-card">
+          <div class="bsln-card__body">
+            <p>The reset brings in normalize.css and removes default margins, so every element starts from the same place.</p>
+          </div>
+        </div>
+        <div class="bsln-card">
+          <div class="bsln-card__header">
+            <span class="bsln-card__title">Configuration</span>
+            <span class="bsln-card__info">8 files</span>
+          </div>
+          <div class="bsln-card__body">
+            <p>Colours, fonts and breakpoints are declared once as Sass maps and written out as custom properties.</p>
+          </div>
+        </div>
+        <div class="bsln-card">
+          <div class="bsln-card__header bsln-bg--primary bsln-text--white">
+            <span class="bsln-card__title">Components</span>
+            <span class="bsln-card__info">8 files</span>
+          </div>
+          <div class="bsln-card__body">
+            <p>Each component keeps its own properties, so you can restyle one card or one button without touching the rest.</p>
+          </div>
+          <div class="bsln-card__footer">
+            <a class="bsln-button bsln-button--primary bsln-button--sm" href="#properties">See the properties</a>
+          </div>
+        </div>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-card</code></li>
+          <li><code>bsln-card__header</code></li>
+          <li><code>bsln-card__title</code></li>
+          <li><code>bsln-card__info</code></li>
+          <li><code>bsln-card__body</code></li>
+          <li><code>bsln-card__footer</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--card-bg-body</code></li>
+          <li><code>--card-bg-header</code></li>
+          <li><code>--card-bg-footer</code></li>
+          <li><code>--card-border-radius</code></li>
+          <li><code>--card-box-shadow</code></li>
+          <li><code>--card-font-body</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Images</h3>
+        <p>An image on top, or as the background of a title. The horizontal card lays the same parts in a row.</p>
+      </header>
+      <div class="spec__demo demo-stack">
+        <div class="demo-grid demo-grid--two">
+          <div class="bsln-card">
+            <img class="bsln-card__img" src="product/img/built-with-percept-index.jpg" width="960" height="600" alt="Illustrated entries on the Percept Index home page." loading="lazy">
+            <div class="bsln-card__body">
+              <p>The image takes the card's top corners and its full width.</p>
+            </div>
+          </div>
+          <div class="bsln-card">
+            <div class="bsln-card__img-title" style="background-image: url(product/img/built-with-antonsimanov.jpg);">
+              <div class="p-y-3 p-x-1">
+                <h4>Title over an image</h4>
+              </div>
+            </div>
+            <div class="bsln-card__body">
+              <p>A gradient goes between the picture and the words to keep the title readable.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bsln-card bsln-card--hr">
+          <div class="bsln-card__header bsln-bg--secondary bsln-text--white">
+            <span class="bsln-card__title">Horizontal</span>
+            <span class="bsln-card__info">Row</span>
+          </div>
+          <div class="bsln-card__body">
+            <p>Header, body and footer side by side. Suited to lists of entries.</p>
+          </div>
+          <div class="bsln-card__footer">
+            <a class="bsln-button bsln-button--sm" href="#cards">Open</a>
+          </div>
+        </div>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-card__img</code></li>
+          <li><code>bsln-card__img-title</code></li>
+          <li><code>bsln-card--hr</code></li>
+        </ul>
+      </aside>
+    </article>
+  </section>
+
+  <!-- Messages -->
+  <section id="messages">
+    <div class="section-head">
+      <h2>Messages</h2>
+      <p>One message ships with Baseline: a warning for browsers too old to lay the page out. It stays hidden wherever CSS grid works, so it is forced open here.</p>
+    </div>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Browser warning</h3>
+        <p>Place it first in the body.</p>
+      </header>
+      <div class="spec__demo">
+        <div class="bsln-warning-browser display-block">This browser is out of date. Parts of this site may not work in it.</div>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-warning-browser</code></li>
+        </ul>
+        <p>Properties</p>
+        <ul>
+          <li><code>--warning-bg</code></li>
+          <li><code>--warning-color</code></li>
+          <li><code>--warning-font</code></li>
+          <li><code>--warning-padding</code></li>
+        </ul>
+      </aside>
+    </article>
+  </section>
+
+  <!-- Utilities -->
+  <section id="utilities">
+    <div class="section-head">
+      <h2>Utilities</h2>
+      <p>Single-purpose classes for the adjustments that do not deserve a rule of their own.</p>
+    </div>
+
+    <article class="spec spec--wide">
+      <header class="spec__head">
+        <h3>All utility classes</h3>
+        <p>Values in braces are the choices for that part of the name.</p>
+      </header>
+      <div class="spec__demo demo-scroll">
+        <table class="bsln-table bsln-table--row-even">
+          <thead>
+            <tr><th scope="col" class="p-a-1">Class</th><th scope="col" class="p-a-1">Choices</th><th scope="col" class="p-a-1">Does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-a-1"><code>p-{side}-{step}</code></td><td class="p-a-1">a, t, b, l, r, x, y and 0 to 10</td><td class="p-a-1">Padding in 16 pixel steps</td></tr>
+            <tr><td class="p-a-1"><code>m-{side}-{step}</code></td><td class="p-a-1">a, t, b, l, r, x, y and 0 to 10</td><td class="p-a-1">Margin in 16 pixel steps</td></tr>
+            <tr><td class="p-a-1"><code>display-{value}</code></td><td class="p-a-1">block, inline-block, inline, flex</td><td class="p-a-1">Sets the display type; block also takes the full width</td></tr>
+            <tr><td class="p-a-1"><code>display-block-{name}</code></td><td class="p-a-1">xs, sm, md, lg, xl</td><td class="p-a-1">Full-width block below that breakpoint</td></tr>
+            <tr><td class="p-a-1"><code>font-family--{face}</code></td><td class="p-a-1">sans, serif, mono</td><td class="p-a-1">Switches typeface</td></tr>
+            <tr><td class="p-a-1"><code>font-size--{size}</code></td><td class="p-a-1">xs, sm, base, md, lg, xl</td><td class="p-a-1">Sets a size from the text scale</td></tr>
+            <tr><td class="p-a-1"><code>text-align--{side}</code></td><td class="p-a-1">left, center, right</td><td class="p-a-1">Aligns text</td></tr>
+            <tr><td class="p-a-1"><code>bsln-text--{colour}</code></td><td class="p-a-1">See the colours below</td><td class="p-a-1">Text colour</td></tr>
+            <tr><td class="p-a-1"><code>bsln-bg--{colour}</code></td><td class="p-a-1">See the colours below</td><td class="p-a-1">Background colour</td></tr>
+            <tr><td class="p-a-1"><code>[data-hidden]</code></td><td class="p-a-1">An attribute, not a class</td><td class="p-a-1">Hides an element from sight and keeps it for screen readers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="spec">
+      <header class="spec__head">
+        <h3>Colour classes</h3>
+        <p>Background and text take the same names. The hues follow the scheme; black and white do not.</p>
+      </header>
+      <div class="spec__demo demo-stack">
+        <div class="colour-chips">
+          <span class="bsln-bg--base">base</span>
+          <span class="bsln-bg--base-inverse bsln-text--base">base-inverse</span>
+          <span class="bsln-bg--text bsln-text--base">text</span>
+          <span class="bsln-bg--primary bsln-text--white">primary</span>
+          <span class="bsln-bg--secondary bsln-text--white">secondary</span>
+          <span class="bsln-bg--red bsln-text--white">red</span>
+          <span class="bsln-bg--orange bsln-text--white">orange</span>
+          <span class="bsln-bg--yellow bsln-text--black">yellow</span>
+          <span class="bsln-bg--green bsln-text--white">green</span>
+          <span class="bsln-bg--cyan bsln-text--white">cyan</span>
+          <span class="bsln-bg--blue bsln-text--white">blue</span>
+          <span class="bsln-bg--purple bsln-text--white">purple</span>
+          <span class="bsln-bg--magenta bsln-text--white">magenta</span>
+          <span class="bsln-bg--white bsln-text--black">white</span>
+          <span class="bsln-bg--black bsln-text--white">black</span>
+        </div>
+        <p class="font-family--sans">
+          <span class="bsln-text--red">red</span>,
+          <span class="bsln-text--orange">orange</span>,
+          <span class="bsln-text--yellow">yellow</span>,
+          <span class="bsln-text--green">green</span>,
+          <span class="bsln-text--cyan">cyan</span>,
+          <span class="bsln-text--blue">blue</span>,
+          <span class="bsln-text--purple">purple</span> and
+          <span class="bsln-text--magenta">magenta</span> as text.
+        </p>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-bg--{colour}</code></li>
+          <li><code>bsln-text--{colour}</code></li>
+        </ul>
+      </aside>
+    </article>
+  </section>
+
+  <!-- Custom properties -->
+  <section id="properties">
+    <div class="section-head">
+      <h2>Custom properties</h2>
+      <p>Every property in the stylesheet you have loaded, read from the file itself. Global ones live on the root element; component ones are declared on the component and can be overridden there.</p>
+    </div>
+
+    <noscript><p>This list is read from the stylesheet with a short script. Turn JavaScript on to see it.</p></noscript>
+
+    <div data-render="properties"></div>
+  </section>
+
+  <footer class="colophon">
+    <p>Baseline is written by <a href="https://antonsimanov.com/">Anton Simanov</a> and released under the MIT licence. The source is on <a href="https://github.com/asimanov/baseline">GitHub</a>.</p>
+    <p>The typefaces are Instrument Sans, Literata and IBM Plex Mono, with the DM family as the second set. All are served from the repository under the SIL Open Font License. The colours follow the Flexoki palette by Steph Ango.</p>
+  </footer>
 
 </main>
 

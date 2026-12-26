@@ -132,9 +132,11 @@ function watch() {
             baseDir: "./"
         }
     });
-    gulp.watch(paths.styles.src, dev);
+    // The demo page loads the minified file, so both builds follow the source.
+    gulp.watch(paths.styles.src, gulp.parallel(dev, build));
     gulp.watch(paths.styles.productSrc, productBuild);
     gulp.watch("*.html").on('change', browserSync.reload);
+    gulp.watch("product/js/*.js").on('change', browserSync.reload);
     gulp.watch("assets/*.html").on('change', browserSync.reload);
     gulp.watch('assets/demo/*.html').on('change', browserSync.reload);
     gulp.watch('*.json').on('change', browserSync.reload);
@@ -145,4 +147,4 @@ function watch() {
 export { watch, dev, build, productBuild as product };
 
 // Run `gulp` from CLI
-export default gulp.parallel(dev, productBuild, watch);
+export default gulp.parallel(dev, build, productBuild, watch);
