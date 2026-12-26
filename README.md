@@ -42,7 +42,7 @@ The Sass entry point is `assets/src/entry.scss`. Other tasks: `npx gulp dev`, `n
 
 - `product/src/style.css` lays the page out and names the typefaces. It does not restyle Baseline.
 - `product/js/showcase.js` reads the loaded stylesheet to draw the swatches, sizes and property lists, so they cannot fall behind the library. It needs a web server; opening the file directly shows the page without those values.
-- `product/fonts` holds the typefaces (SIL Open Font License, licence files alongside) and `product/img` the screenshots.
+- `product/fonts` holds the typefaces (SIL Open Font License, licence files alongside) and `product/img` the screenshots, the link-preview image (`share.png`, 1200 by 630) and the home-screen icon.
 
 ## Publishing
 
