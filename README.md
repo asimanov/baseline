@@ -5,7 +5,7 @@ A lightweight design system composed with CSS custom props, built with Sass modu
 Formerly Variable Design System.
 
 Demo:
-[https://simanov.dev/baseline/](https://simanov.dev/baseline/ "Baseline")
+[https://baseline.antonsimanov.com/](https://baseline.antonsimanov.com/ "Baseline")
 
 ## Use
 
@@ -43,3 +43,13 @@ The Sass entry point is `assets/src/entry.scss`. Other tasks: `npx gulp dev`, `n
 - `product/src/style.css` lays the page out and names the typefaces. It does not restyle Baseline.
 - `product/js/showcase.js` reads the loaded stylesheet to draw the swatches, sizes and property lists, so they cannot fall behind the library. It needs a web server; opening the file directly shows the page without those values.
 - `product/fonts` holds the typefaces (SIL Open Font License, licence files alongside) and `product/img` the screenshots.
+
+## Publishing
+
+The demo page is served by Cloudflare at `baseline.antonsimanov.com`. Cloudflare is connected to this repository and publishes every push to `main`; nothing is run by hand.
+
+- `wrangler.jsonc` names the Cloudflare project (`baseline`), the address, and the folder to publish.
+- `tools/site.js` copies the page and what it loads (`index.html`, `assets/dist`, `product/dist`, `product/js`, `product/fonts`, `product/img`) into `_site/`, which is not committed. Cloudflare runs it before each publish.
+- The stylesheets in `assets/dist` and `product/dist` are published as committed, so run `npm run build` and `npx gulp product` (or `npm start`) before pushing a change to the styles.
+
+To see what would be published without publishing: `npx wrangler deploy --dry-run`.

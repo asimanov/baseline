@@ -1,0 +1,14 @@
+{
+  // Publishes the demo page to Cloudflare as static files. See "Publishing" in the README.
+  "name": "baseline",
+  "compatibility_date": "2026-12-25",
+  "build": {
+    "command": "node tools/site.js"
+  },
+  "assets": {
+    "directory": "./_site/"
+  },
+  "routes": [
+    { "pattern": "baseline.antonsimanov.com", "custom_domain": true }
+  ]
+}
