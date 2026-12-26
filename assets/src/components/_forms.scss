@@ -273,7 +273,7 @@
       width: 17px;
       height: 17px;
       content: '';
-      background: white;
+      background: light-dark(white, var(--set-color-base-900));
       border-radius: .25em;
       border: 1px solid var(--form-color-base-light);
     }

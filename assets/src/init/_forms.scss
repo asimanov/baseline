@@ -5,12 +5,14 @@ form {
     --form-font-size:   16px;
 
     --form-color-base: light-dark(var(--set-color-base-50), var(--set-color-base-950));
-    --form-color-text: var(--set-color-inverse);
+    --form-color-text: var(--set-color-base-inverse);
+    --form-color-base-inverse: var(--set-color-base-inverse);
     --form-color-base-shade:  var(--set-color-base-600);
     --form-color-base-light:  light-dark(var(--set-color-base-100), var(--set-color-base-900));
     --form-color-base-tint:   light-dark(var(--set-color-base-100), var(--set-color-base-950));
     --form-color-focus:       light-dark(var(--set-color-base-950), var(--set-color-base-50));
     --form-color-error:       var(--set-color-red);
+    --form-color-error-tint:  light-dark(var(--set-color-light-red), var(--set-color-dark-red));
     --form-color-success:     var(--set-color-success);
 
     --input-bg: var(--form-color-base-tint);

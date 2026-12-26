@@ -31,7 +31,7 @@ ul, ol {
 // Description Lists
 dl {
   dt {
-    font-weight: 700;;
+    font-weight: 700;
   }
 
   dd {
@@ -42,6 +42,8 @@ dl {
 // Quotes
 blockquote {
   --bq-font: var(--set-font-serif);
+  --bq-mark-color: currentColor;
+  --bq-mark-size: 1em;
 
   font-family: var(--bq-font);
   margin-left: 1em;
@@ -64,8 +66,8 @@ blockquote {
 
     &::before {
       content: ' “ ';
-      color: var(--border);
-      font-size: var(--font-large);
+      color: var(--bq-mark-color);
+      font-size: var(--bq-mark-size);
       font-weight: 700;
     }
   }
@@ -86,8 +88,11 @@ cite {
 
 // Line break
 hr {
-  border-top: var(--border-width) dashed var(--set-color-base-inverse);
-  border-color: light-dark(var(--set-color-base-200), var(--set-color-base-950));
+  --hr-width: 1rem;
+  --hr-color: light-dark(var(--set-color-base-200), var(--set-color-base-950));
+
+  border: 0;
+  border-top: var(--hr-width) dashed var(--hr-color);
   width: 100%;
 }
 

@@ -126,22 +126,22 @@
   flex-direction: row;
   flex-wrap: wrap;
   margin: 0 auto;
-  margin-left: -1rem;
-  margin-right: -1rem;
+  margin-left: -16rem;
+  margin-right: -16rem;
   padding: 0;
 
   &__item {
     list-style-type: none;
     margin: 0;
     display: flex;
-    padding: 1rem;
+    padding: 16rem;
     padding-bottom: 0;
 
-    @media(min-width: 40rem) {
+    @media(min-width: 640px) {
       width: 50%;
-      padding-bottom: 1rem;
+      padding-bottom: 16rem;
     }
-    @media(min-width: 56rem) {
+    @media(min-width: 896px) {
       width: 33.3333%;
     }
   }

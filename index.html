@@ -74,9 +74,9 @@
     <p class="hero__lead">A lightweight CSS library built on custom properties and Sass modules. It styles plain HTML first, adds a handful of components, and keeps light and dark in one palette.</p>
 
     <dl class="facts">
-      <div><dt>Minified</dt><dd><output data-stat="size">45.3 kB</output></dd></div>
-      <div><dt>Gzipped</dt><dd><output data-stat="gzip">7.6 kB</output></dd></div>
-      <div><dt>Custom properties</dt><dd><output data-stat="props">146</output></dd></div>
+      <div><dt>Minified</dt><dd><output data-stat="size">45.5 kB</output></dd></div>
+      <div><dt>Gzipped</dt><dd><output data-stat="gzip">7.7 kB</output></dd></div>
+      <div><dt>Custom properties</dt><dd><output data-stat="props">152</output></dd></div>
       <div><dt>JavaScript</dt><dd>None</dd></div>
     </dl>
 
@@ -524,7 +524,11 @@
         <p>Properties</p>
         <ul>
           <li><code>--bq-font</code></li>
+          <li><code>--bq-mark-color</code></li>
+          <li><code>--bq-mark-size</code></li>
           <li><code>--cite-font</code></li>
+          <li><code>--hr-width</code></li>
+          <li><code>--hr-color</code></li>
         </ul>
       </aside>
     </article>
@@ -1038,6 +1042,60 @@
           <li><code>bsln-card__img</code></li>
           <li><code>bsln-card__img-title</code></li>
           <li><code>bsln-card--hr</code></li>
+        </ul>
+      </aside>
+    </article>
+
+    <article class="spec spec--wide">
+      <header class="spec__head">
+        <h3>Card list</h3>
+        <p>A list of cards in equal columns: one below 640 pixels, two from there, three from 896. Cards in a row share a height.</p>
+      </header>
+      <div class="spec__demo">
+        <ul class="bsln-card-list">
+          <li class="bsln-card-list__item">
+            <div class="bsln-card">
+              <div class="bsln-card__header"><span class="bsln-card__title">reset</span><span class="bsln-card__info">4 files</span></div>
+              <div class="bsln-card__body"><p>normalize.css and a short local reset.</p></div>
+            </div>
+          </li>
+          <li class="bsln-card-list__item">
+            <div class="bsln-card">
+              <div class="bsln-card__header"><span class="bsln-card__title">config</span><span class="bsln-card__info">8 files</span></div>
+              <div class="bsln-card__body"><p>Colours, fonts, breakpoints and mixins, written out as custom properties.</p></div>
+            </div>
+          </li>
+          <li class="bsln-card-list__item">
+            <div class="bsln-card">
+              <div class="bsln-card__header"><span class="bsln-card__title">init</span><span class="bsln-card__info">7 files</span></div>
+              <div class="bsln-card__body"><p>Defaults for text, links, tables, buttons and forms.</p></div>
+            </div>
+          </li>
+          <li class="bsln-card-list__item">
+            <div class="bsln-card">
+              <div class="bsln-card__header"><span class="bsln-card__title">layout</span><span class="bsln-card__info">2 files</span></div>
+              <div class="bsln-card__body"><p>Page-level font settings.</p></div>
+            </div>
+          </li>
+          <li class="bsln-card-list__item">
+            <div class="bsln-card">
+              <div class="bsln-card__header"><span class="bsln-card__title">components</span><span class="bsln-card__info">8 files</span></div>
+              <div class="bsln-card__body"><p>Buttons, cards, forms, tables, code, quotations and messages.</p></div>
+            </div>
+          </li>
+          <li class="bsln-card-list__item">
+            <div class="bsln-card">
+              <div class="bsln-card__header"><span class="bsln-card__title">utilities</span><span class="bsln-card__info">6 files</span></div>
+              <div class="bsln-card__body"><p>Spacing, display, text and colour classes.</p></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <aside class="spec__notes">
+        <p>Classes</p>
+        <ul>
+          <li><code>bsln-card-list</code></li>
+          <li><code>bsln-card-list__item</code></li>
         </ul>
       </aside>
     </article>
