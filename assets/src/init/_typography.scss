@@ -92,7 +92,7 @@ hr {
   --hr-color: light-dark(var(--set-color-base-200), var(--set-color-base-950));
 
   border: 0;
-  border-top: var(--hr-width) dashed var(--hr-color);
+  border-top: var(--hr-width) solid var(--hr-color);
   width: 100%;
 }
 
