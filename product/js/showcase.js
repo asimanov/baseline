@@ -10,7 +10,20 @@
     'use strict';
 
     const root = document.documentElement;
-    const sheet = [...document.styleSheets].find((s) => s.href && /\/baseline[^/]*\.css/.test(s.href));
+    const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
+    const library = links.find((link) => /\/baseline[^/]*\.css/.test(link.href));
+
+    /*
+     * A deferred script can run before the stylesheets have arrived: WebKit
+     * (every browser on an iPhone) starts it with none of them loaded. So
+     * nothing here reads a style until each one has loaded or failed.
+     */
+    function stylesLoaded() {
+        return Promise.all(links.map((link) => link.sheet || new Promise((done) => {
+            link.addEventListener('load', done, { once: true });
+            link.addEventListener('error', done, { once: true });
+        })));
+    }
 
     /* Small helpers */
 
@@ -61,7 +74,7 @@
             }
         };
 
-        walk(sheet.cssRules);
+        walk(library.sheet.cssRules);
         return { globals, components };
     }
 
@@ -209,7 +222,7 @@
         for (const props of components.values()) for (const name of props.keys()) declared.add(name);
         set('props', String(declared.size));
 
-        const text = await (await fetch(sheet.href)).text();
+        const text = await (await fetch(library.href)).text();
         const blob = new Blob([text]);
         set('size', kb(blob.size));
 
@@ -257,39 +270,48 @@
 
     /* Start */
 
-    document.body.append(probe);
-    followScroll();
+    function start() {
+        document.body.append(probe);
 
-    let data = null;
-    try {
-        data = readProperties();
-    } catch {
-        const note = 'These values are read from the stylesheet, which the browser only allows over a web server. Run npm start and open the address it prints.';
-        for (const target of document.querySelectorAll('[data-render]')) {
-            if (target.tagName !== 'TABLE') target.replaceChildren(el('p', { class: 'notice' }, note));
+        let data = null;
+        try {
+            data = readProperties();
+        } catch {
+            // Opened as a file, browsers refuse to hand a script the rules of a stylesheet.
+            const note = location.protocol === 'file:'
+                ? 'These values are read from the stylesheet, which a browser only allows when the page comes from a web server. Run npm start and open the address it prints.'
+                : 'These values are read from the stylesheet, and this browser did not allow that here. Everything else on the page is unaffected.';
+            for (const target of document.querySelectorAll('[data-render]')) {
+                if (target.tagName !== 'TABLE') target.replaceChildren(el('p', { class: 'notice' }, note));
+            }
         }
+
+        refresh = () => {
+            if (data) renderColours(data.globals);
+            nameFaces();
+            measure();
+        };
+
+        if (data) {
+            renderProperties(data);
+            renderType(data.globals);
+            renderStats(data).catch(() => { /* the figures in the markup stay */ });
+        }
+
+        refresh();
+        document.fonts.ready.then(measure);
+        window.addEventListener('resize', measure);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
     }
 
-    const refresh = () => {
-        if (data) renderColours(data.globals);
-        nameFaces();
-        measure();
-    };
-
-    remember('color-scheme', refresh);
+    // The saved choices are applied at once, so the page does not change scheme after it appears.
+    let refresh = () => {};
+    remember('color-scheme', () => refresh());
     remember('typeface', () => {
         refresh();
-        document.fonts.ready.then(refresh);
+        document.fonts.ready.then(() => refresh());
     });
 
-    if (data) {
-        renderProperties(data);
-        renderType(data.globals);
-        renderStats(data).catch(() => { /* the figures in the markup stay */ });
-    }
-
-    refresh();
-    document.fonts.ready.then(measure);
-    window.addEventListener('resize', measure);
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
+    followScroll();
+    stylesLoaded().then(start);
 })();
