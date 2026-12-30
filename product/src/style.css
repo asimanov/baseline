@@ -62,7 +62,7 @@
     src: url("../fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
 }
 
-/* The second set, as used on Percept Index. Only fetched when chosen. */
+/* The second set, to compare with the first. Only fetched when chosen. */
 
 @font-face {
     font-family: "DM Sans";
